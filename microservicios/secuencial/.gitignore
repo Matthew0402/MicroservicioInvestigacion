@@ -1,0 +1,62 @@
+# ── Build outputs ─────────────────────────────────────────────
+out/
+build/
+*/build/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+cmake_install.cmake
+Makefile
+*.ninja
+.ninja_deps
+.ninja_log
+install_manifest.txt
+CTestTestfile.cmake
+
+# ── Binarios compilados ────────────────────────────────────────
+*.exe
+*.out
+*.app
+*.dll
+*.so
+*.a
+*.lib
+*.pdb
+*.ilk
+*.exp
+
+# ── Visual Studio / VS Code ───────────────────────────────────
+.vs/
+*.vcxproj
+*.vcxproj.filters
+*.vcxproj.user
+*.sln
+*.suo
+*.user
+*.userosscache
+*.sdf
+*.opensdf
+ipch/
+*.aps
+*.ncb
+*.opendb
+*.db
+*.VC.db
+*.VC.opendb
+
+# ── VS Code workspace settings (mantener c_cpp_properties) ────
+.vscode/*
+!.vscode/c_cpp_properties.json
+
+# ── Docker ────────────────────────────────────────────────────
+.dockerignore
+
+# ── Logs y temporales ─────────────────────────────────────────
+*.log
+*.tmp
+*.temp
+
+# ── Sistema operativo ─────────────────────────────────────────
+.DS_Store
+Thumbs.db
+desktop.ini

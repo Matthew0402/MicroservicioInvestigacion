@@ -1,0 +1,28 @@
+{
+    "configurations": [
+        {
+            "name": "Win32",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "${workspaceFolder}/vendor",
+                "${workspaceFolder}/shared/include",
+                "${workspaceFolder}/agendamiento-service/src",
+                "${workspaceFolder}/pacientes-service/src",
+                "${workspaceFolder}/medico-service/src",
+                "${workspaceFolder}/vendor/rabbitmq-c/include"
+            ],
+            "defines": [
+                "_DEBUG",
+                "UNICODE",
+                "_UNICODE",
+                "CPPHTTPLIB_OPENSSL_SUPPORT=0"
+            ],
+            "windowsSdkVersion": "10.0.19041.0",
+            "compilerPath": "cl.exe",
+            "cppStandard": "c++20",
+            "intelliSenseMode": "windows-msvc-x64",
+            "configurationProvider": "ms-vscode.cmake-tools"
+        }
+    ],
+    "version": 4
+}

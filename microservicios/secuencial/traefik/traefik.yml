@@ -1,0 +1,19 @@
+# traefik/traefik.yml
+# Configuración estática de Traefik v3
+
+api:
+  dashboard: true
+  insecure: true   # Solo para desarrollo — en producción usar TLS
+
+entryPoints:
+  web:
+    address: ":80"
+
+providers:
+  docker:
+    endpoint: "unix:///var/run/docker.sock"
+    exposedByDefault: false    # Solo expone los servicios con label traefik.enable=true
+    network: hospital-net
+
+log:
+  level: INFO

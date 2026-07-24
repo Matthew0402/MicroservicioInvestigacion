@@ -1,0 +1,197 @@
+services:
+  # API Gateway — Traefik v3
+  traefik:
+    image: traefik:v3.0
+    ports:
+      - "80:80"
+      - "8080:8080"
+    volumes:
+      - ./traefik/traefik.yml:/etc/traefik/traefik.yml:ro
+      - //var/run/docker.sock:/var/run/docker.sock:ro
+    networks:
+      - hospital-net
+
+  # Base de datos
+  postgres:
+    image: postgres:15
+    environment:
+      POSTGRES_USER:     hospital
+      POSTGRES_PASSWORD: hospital123
+      POSTGRES_DB:       hospitaldb
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./schema.sql:/docker-entrypoint-initdb.d/01-schema.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hospital -d hospitaldb"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    networks:
+      - hospital-net
+
+  # Message Broker
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "15673:15672"      # UI en 15673 para no chocar con el paralelo (15672)
+      # Puerto 5672 NO se expone al host — los servicios lo usan internamente
+    environment:
+      RABBITMQ_DEFAULT_USER: guest
+      RABBITMQ_DEFAULT_PASS: guest
+    healthcheck:
+      test: ["CMD", "rabbitmq-diagnostics", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    networks:
+      - hospital-net
+
+  # PostgREST
+  postgrest:
+    image: postgrest/postgrest:v12.2.0
+    ports:
+      - "3001:3000"        # Puerto 3001 al host para no chocar con el paralelo (3000)
+    environment:
+      PGRST_DB_URI:        postgresql://hospital:hospital123@postgres:5432/hospitaldb
+      PGRST_DB_SCHEMA:     public
+      PGRST_DB_ANON_ROLE:  web_anon
+      PGRST_SERVER_PORT:   3000
+      PGRST_JWT_SECRET:    "hospital_dev_secret_cambiar_en_produccion"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks:
+      - hospital-net
+
+  # Microservicios C++
+  agendamiento-service:
+
+    build:
+      context: .
+      dockerfile: agendamiento-service/Dockerfile
+    restart: always         # <-- CORREGIDO: Inmortalidad activada
+    ports:                  
+      - "8081:8081"
+    environment:
+      POSTGREST_HOST: postgrest
+      POSTGREST_PORT: 3000
+      RABBIT_HOST:    secuencial-rabbitmq-1  # <-- CORREGIDO: DNS Absoluto
+      RABBIT_PORT:    5672
+      RABBIT_USER:    guest
+      RABBIT_PASS:    guest
+      PORT:           8081
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.agendamiento.rule=PathPrefix(`/citas`)"
+      - "traefik.http.services.agendamiento.loadbalancer.server.port=8081"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgrest:
+        condition: service_started
+    networks:
+      - hospital-net
+
+  pacientes-service:
+    build:
+      context: .
+      dockerfile: pacientes-service/Dockerfile
+    restart: always         # <-- CORREGIDO: Inmortalidad activada
+    ports:                  
+      - "8082:8082"
+    environment:
+      POSTGREST_HOST: postgrest
+      POSTGREST_PORT: 3000
+      RABBIT_HOST:    secuencial-rabbitmq-1  # <-- CORREGIDO: DNS Absoluto
+      RABBIT_PORT:    5672
+      RABBIT_USER:    guest
+      RABBIT_PASS:    guest
+      PORT:           8082
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.pacientes.rule=PathPrefix(`/pacientes`)"
+      - "traefik.http.services.pacientes.loadbalancer.server.port=8082"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgrest:
+        condition: service_started
+    networks:
+      - hospital-net
+
+  medico-service:
+    build:
+      context: .
+      dockerfile: medico-service/Dockerfile
+    restart: always         # <-- CORREGIDO: Inmortalidad activada
+    ports:
+      - "8083:8083"
+    environment:
+      POSTGREST_HOST: postgrest
+      POSTGREST_PORT: 3000
+      RABBIT_HOST:    secuencial-rabbitmq-1  # <-- CORREGIDO: DNS Absoluto
+      RABBIT_PORT:    5672
+      RABBIT_PASS:    guest
+      RABBIT_USER:    guest
+      PORT:           8083
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.medicos.rule=PathPrefix(`/medicos`)"
+      - "traefik.http.services.medicos.loadbalancer.server.port=8083"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgrest:
+        condition: service_started
+    networks:
+      - hospital-net
+
+  family-record-service:
+    build:
+      context: .
+      dockerfile: family-record-service/Dockerfile
+    restart: always
+    ports:
+      - "8085:8084"         # 8085 al host para no chocar con el paralelo (8084)
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"       # ← CAMBIAR AQUÍ: 1.0 | 2.0 | 3.0 según el escenario
+    environment:
+      POSTGREST_HOST: postgrest
+      POSTGREST_PORT: 3000
+      RABBIT_HOST:    secuencial-rabbitmq-1  # <-- CORREGIDO: DNS Absoluto
+      RABBIT_PORT:    5672
+      RABBIT_USER:    guest
+      RABBIT_PASS:    guest
+      PORT:           8084
+      # ── Telemetría Q1 ──────────────────────────────────────────────────────
+      TELEMETRY_RUN_ID:         1
+      TELEMETRY_OUTPUT_DIR:     /data/telemetry
+      TELEMETRY_SCENARIO:       family_record_secuencial
+      TELEMETRY_MODE:           secuencial
+      TELEMETRY_THREADS:        200
+      TELEMETRY_TOTAL_REQS:     10000
+      TELEMETRY_HW_INTERVAL_MS: 1000
+    volumes:
+      - telemetry-sec:/data/telemetry   # artefactos CSV/JSON persistidos
+    labels:
+      - "traefik.enable=true"
+      - "traefik.http.routers.fichas.rule=PathPrefix(`/fichas`)"
+      - "traefik.http.services.fichas.loadbalancer.server.port=8084"
+    depends_on:
+      rabbitmq:
+        condition: service_healthy
+      postgrest:
+        condition: service_started
+    networks:
+      - hospital-net
+
+volumes:
+  pgdata:
+  telemetry-sec:    # volumen para artefactos de telemetría secuencial
+
+networks:
+  hospital-net:
+    driver: bridge
+
