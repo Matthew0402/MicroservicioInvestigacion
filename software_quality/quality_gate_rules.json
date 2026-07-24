@@ -1,0 +1,36 @@
+{
+  "meta": {
+    "descripcion": "Reglas explicitas del quality gate para family-record-service, derivadas literalmente de la seccion 13 de CLAUDE.md. Este archivo es la unica fuente de verdad para calcular software_quality_gate.csv a partir de software_quality_summary.csv.",
+    "microservicio": "family-record-service",
+    "commit": "09a7f54033f4f71ae8dc7a70707d8f8a93226893",
+    "metodo": "Regla jerarquica: (1) criterios bloqueantes -> failed inmediato si se incumplen; (2) umbrales cuantitativos -> passed_with_warnings si caen en zona warning; (3) advertencias no bloqueantes y completitud de evidencia. Ninguna media o puntuacion agregada compensa un criterio bloqueante.",
+    "version_regla": "1.0"
+  },
+  "criterios_bloqueantes": [
+    { "id": "BLK-01", "variable": "S7", "condicion": "vulnerabilidades_altas_o_criticas > 0", "accion": "failed", "nota": "Cualquier vulnerabilidad estatica alta o critica es bloqueante (seccion 8.2, S7)." },
+    { "id": "BLK-02", "variable": "S8", "condicion": "alertas_zap_altas > 0", "accion": "failed", "nota": "Cualquier alerta dinamica alta de OWASP ZAP es bloqueante (seccion 8.2, S8)." },
+    { "id": "BLK-03", "variable": "S10", "condicion": "fallo_en_endpoint_critico == true", "accion": "failed", "nota": "Un endpoint critico fallido puede bloquear el avance (seccion 8.2, S10)." },
+    { "id": "BLK-04", "variable": "A2", "condicion": "hallazgos_criticos_memoria_o_abi > 0", "accion": "failed", "nota": "Errores graves de memoria, hallazgos de sanitizers o excepcion que cruce la ABI C/C++ bloquean el avance (seccion 9, A2)." },
+    { "id": "BLK-05", "variable": "A1", "condicion": "incumplimiento_critico_arquitectonico == true", "accion": "failed", "nota": "Incumplimientos criticos de fronteras, dependencias o dominio pueden bloquear (seccion 9, A1)." },
+    { "id": "BLK-06", "variable": "S14", "condicion": "fuga_de_datos_sensibles_o_fallo_no_controlado == true", "accion": "failed", "nota": "Fugas de datos o fallos no controlados en manejo de errores pueden bloquear (seccion 9, S11/S14)." },
+    { "id": "BLK-07", "variable": "META", "condicion": "version_no_identificada == true", "accion": "failed", "nota": "Version no identificada (commit/tag) bloquea el avance (seccion 13, regla jerarquica)." },
+    { "id": "BLK-08", "variable": "META", "condicion": "evidencia_invalida == true", "accion": "failed", "nota": "Evidencia invalida o faltante para un criterio obligatorio bloquea el avance (seccion 13 y regla de validacion 20)." }
+  ],
+  "umbrales_cuantitativos": [
+    { "variable": "S10", "nombre": "Correctitud funcional (% aprobados)", "aceptable_desde": 95, "warning_desde": 90, "warning_hasta": 95, "critico_bajo": 90, "direccion": "mayor_es_mejor" },
+    { "variable": "S9",  "nombre": "Cobertura de lineas (%)", "aceptable_desde": 70, "warning_desde": 50, "warning_hasta": 70, "critico_bajo": 50, "direccion": "mayor_es_mejor" },
+    { "variable": "S8",  "nombre": "Alertas ZAP altas (conteo)", "aceptable_hasta": 0, "critico_desde": 1, "direccion": "menor_es_mejor" },
+    { "variable": "S7",  "nombre": "Vulnerabilidades altas/criticas (conteo)", "aceptable_hasta": 0, "critico_desde": 1, "direccion": "menor_es_mejor" },
+    { "variable": "S5",  "nombre": "Duplicacion (%)", "aceptable_hasta": 10, "warning_desde": 10, "warning_hasta": 20, "critico_desde": 20, "direccion": "menor_es_mejor" },
+    { "variable": "S3",  "nombre": "Complejidad ciclomatica maxima", "aceptable_hasta": 15, "warning_desde": 15, "warning_hasta": 30, "critico_desde": 30, "direccion": "menor_es_mejor" },
+    { "variable": "S12", "nombre": "Trazabilidad", "aceptable": "Completa", "warning": "Parcial", "critico": "Ausente", "direccion": "categorica" }
+  ],
+  "estados_posibles": [
+    { "estado": "passed", "condicion": "Ningun criterio bloqueante se activa Y todos los umbrales cuantitativos estan en zona aceptable Y evidencia completa para todas las variables obligatorias." },
+    { "estado": "passed_with_warnings", "condicion": "Ningun criterio bloqueante se activa, pero uno o mas umbrales caen en zona warning (deuda, cobertura, duplicacion, complejidad o trazabilidad parcial) o hay variables complementarias registradas como NA con justificacion." },
+    { "estado": "failed", "condicion": "Se activa al menos un criterio bloqueante (ver criterios_bloqueantes), o un umbral cuantitativo obligatorio cae en zona critica." }
+  ],
+  "variables_complementarias_na_permitidas": [
+    { "variable": "S4", "razon": "Prioridad Complementaria en la matriz S1-S14; ninguna herramienta gratuita disponible en el entorno de evaluacion calcula complejidad cognitiva para C++ (SonarQube Community no soporta C/C++; alternativa comunitaria sonar-cxx descartada, ver software_meta.json). Registrado como NA con justificacion (regla de validacion 11 y 12)." }
+  ]
+}

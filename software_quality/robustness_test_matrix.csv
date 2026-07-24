@@ -1,0 +1,18 @@
+caso_id,endpoint,metodo,tipo_entrada_invalida,resultado_esperado_controlado,resultado_obtenido,estable_sin_crash,codigo_correcto,evidencia_ruta
+TC-04,/fichas,POST,"campo requerido vacio (numero_ficha="""")",400 con cuerpo {error:...},400 Bad Request,SI,SI,evidence/postman/newman_results.json
+TC-05,/fichas,POST,objeto JSON vacio {} (todos los campos requeridos ausentes),400 con cuerpo {error:...},400 Bad Request,SI,SI,evidence/postman/newman_results.json
+TC-06,/fichas,POST,JSON sintacticamente malformado,400 (no 500/crash),400 Bad Request,SI,SI,evidence/postman/newman_results.json
+TC-07,/fichas,POST,cuerpo de peticion vacio,400,400 Bad Request,SI,SI,evidence/postman/newman_results.json
+TC-08,/fichas,POST,tipo incorrecto (numero_ficha como numero JSON en vez de string),400 (type_error controlado),400 Bad Request,SI,SI,evidence/postman/newman_results.json
+TC-09,/fichas,POST,caracteres especiales/UTF-8/acentos en todos los campos de texto,201 sin corromper datos,201 Created (texto preservado correctamente),SI,SI,evidence/postman/newman_results.json
+TC-12,/fichas?numero_ficha=,GET,numero_ficha inexistente,404 con cuerpo {error:...},404 Not Found,SI,SI,evidence/postman/newman_results.json
+TC-14,/fichas/:id,GET,UUID sintacticamente valido pero no persistido,404,404 Not Found,SI,SI,evidence/postman/newman_results.json
+TC-15,/fichas/:id,GET,segmento de ruta con espacios y simbolos especiales,"no debe crashear (404 aceptable, aunque con formato distinto -- ver hallazgo API-05 en api_response_quality_review.csv)",404 Not Found (formato httplib generico),SI,PARCIAL,evidence/postman/newman_results.json
+TC-17,/fichas/:id,PATCH,id inexistente,404,404 Not Found,SI,SI,evidence/postman/newman_results.json
+TC-18,/fichas/:id,PATCH,JSON malformado,400,400 Bad Request,SI,SI,evidence/postman/newman_results.json
+TC-21,/fichas/:id,DELETE,id ya eliminado previamente (doble DELETE),404 (NO 200 falso positivo -- defecto historico corregido en commit 09a7f54),404 Not Found,SI,SI,evidence/postman/newman_results.json
+TC-22,/fichas/:id,DELETE,UUID sintacticamente valido nunca creado,404,404 Not Found,SI,SI,evidence/postman/newman_results.json
+TC-23 (SEC),/fichas?numero_ficha=,GET,intento de inyeccion de parametros PostgREST via numero_ficha (valor con '&limit=1000&select=*' embebido),"respuesta controlada, sin 500, sin fuga de datos de otras filas/tablas",404 Not Found (sin crash; ver veredicto detallado en static_security_report.csv SEC-01),SI,SI (dentro del alcance probado),evidence/postman/newman_results.json;software_quality/static_security_report.csv
+TC-24 (SEC),/fichas,POST,numero_ficha conteniendo caracter '&' crudo (sin escapar),"respuesta controlada (201 o 400), sin 500",201 Created (valor '&' preservado literal en el campo -- confirma concatenacion sin codificar; ver SEC-01),SI,SI (dentro del alcance probado),evidence/postman/newman_results.json;software_quality/static_security_report.csv
+,,,,,,,,
+RESUMEN S11,,,,"15 de 15 casos invalidos/limite/seguridad ejecutados devolvieron una respuesta HTTP controlada (ningun crash, ningun 500 no manejado, ningun timeout). 14/15 con codigo de estado semanticamente correcto; 1/15 (TC-15) con codigo correcto pero formato de cuerpo inconsistente (httplib generico en vez de {error:...} de la app).",15/15 = 100% estable; 14/15 = 93.3% codigo+formato totalmente correctos,,,

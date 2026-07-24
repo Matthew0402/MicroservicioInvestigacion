@@ -1,0 +1,26 @@
+herramienta,regla,categoria,conteo,severidad_herramienta,clasificacion_S,minutos_remediacion_por_hallazgo,minutos_total,justificacion_clasificacion
+clang-tidy,readability-identifier-length,readability,96,warning,S1,5,480,Estilo de nombres (identificadores de 1-2 caracteres); no afecta comportamiento
+clang-tidy,modernize-use-trailing-return-type,modernize,94,warning,S1,5,470,Preferencia de estilo C++11+; cosmetico
+clang-tidy,readability-braces-around-statements,readability,58,warning,S1,5,290,Estilo de llaves en if/for de una linea; cosmetico
+clang-tidy,modernize-raw-string-literal,modernize,10,warning,S1,5,50,Preferencia de estilo para strings con escapes
+clang-tidy,cppcoreguidelines-special-member-functions,cppcoreguidelines,8,warning,S1,15,120,"Regla de los 5 (Rule of Five) incompleta en clases con destructor por defecto; mantenibilidad, no defecto activo"
+clang-tidy,cert-err34-c,cert,8,warning,S6,15,120,"atoi() no reporta errores de conversion; en este codigo las entradas son variables de entorno de configuracion (no HTTP), por lo que se clasifica como defecto potencial de robustez, no vulnerabilidad explotable via red"
+clang-tidy,readability-isolate-declaration,readability,6,warning,S1,5,30,Multiples declaraciones en una linea; cosmetico
+clang-tidy,cppcoreguidelines-avoid-non-const-global-variables,cppcoreguidelines,6,warning,S1,15,90,"Variables globales g_shutdown/g_telemetry/g_server en main.cpp para manejo de senales; patron comun en C++ para signal handlers, mantenibilidad"
+clang-tidy,readability-implicit-bool-conversion,readability,5,warning,S1,5,25,Conversion implicita a bool; cosmetico
+clang-tidy,performance-unnecessary-value-param,performance,2,warning,S1,10,20,Parametro pasado por valor pudiendo ser por referencia; impacto de rendimiento menor
+clang-tidy,cppcoreguidelines-owning-memory,cppcoreguidelines,2,warning,S6,20,40,"new httplib::ThreadPool(poolSize) sin gsl::owner<>; el puntero crudo se entrega a la libreria httplib que asume su propiedad (patron documentado de la libreria), pero no es visible localmente como tal"
+clang-tidy,cert-err33-c,cert,2,warning,S6,10,20,"Valor de retorno de std::signal() ignorado; en caso de fallo de registro de manejador de senal el proceso seguiria sin shutdown limpio -- defecto potencial de robustez menor"
+clang-tidy,bugprone-easily-swappable-parameters,bugprone,2,warning,S6,15,30,"Parametros adyacentes del mismo tipo (string) intercambiables por error del llamador; riesgo de uso incorrecto en refactors futuros"
+clang-tidy,readability-duplicate-include,readability,1,warning,S1,5,5,Include duplicado; cosmetico
+clang-tidy,modernize-use-auto,modernize,1,warning,S1,5,5,Preferencia de estilo
+clang-tidy,cppcoreguidelines-pro-type-member-init,cppcoreguidelines,1,warning,S6,10,10,Miembro no inicializado en constructor; riesgo de UB si se lee antes de asignar
+clang-tidy,cppcoreguidelines-pro-bounds-pointer-arithmetic,cppcoreguidelines,1,warning,S6,20,20,Aritmetica de punteros cruda; riesgo de fuera-de-limites si el codigo circundante cambia
+clang-tidy,cppcoreguidelines-pro-bounds-constant-array-index,cppcoreguidelines,1,warning,S6,15,15,Indexacion de arreglo con indice no verificado en tiempo de compilacion
+clang-tidy,cppcoreguidelines-pro-bounds-array-to-pointer-decay,cppcoreguidelines,1,warning,S6,15,15,Decaimiento arreglo-a-puntero; perdida de informacion de tamano
+clang-tidy,cppcoreguidelines-init-variables,cppcoreguidelines,1,warning,S6,10,10,Variable declarada sin inicializar
+cppcheck,useStlAlgorithm,style,3,style,S1,10,30,"Sugerencia de usar std::transform/copy_if/count_if en vez de bucle manual (FichaFamiliarService.cpp linea 74; TelemetryService.cpp); estilo/mantenibilidad"
+cppcheck,unusedFunction+unusedPrivateFunction (nowEpochMs),style,1,style,S1,10,10,"VERIFICADO por grep en el codigo fuente: TelemetryService::nowEpochMs() se declara (TelemetryService.hpp:119) y se define (TelemetryService.cpp:486) pero no tiene ningun sitio de llamada en family-record-service/src. Codigo muerto real, no falso positivo."
+cppcheck,unusedFunction (crear/markStart/startHardwareMonitor/recordRequest),style,4,style,DESCARTADO,0,0,"FALSOS POSITIVOS VERIFICADOS: cppcheck escanea por directorio sin ver el grafo de llamadas completo a traves de indireccion (shared_ptr / lambda en headers). Se confirmo por grep que las 4 funciones SI se invocan: crear() en FichaFamiliarController.hpp:74; markStart()/startHardwareMonitor() en main.cpp:95-96; recordRequest() en FichaFamiliarController.hpp:54. No se cuentan en S1/S6."
+cppcheck,preprocessorErrorDirective (vendor/json.hpp;vendor/httplib.h),error-preprocesador,2,error,DESCARTADO,0,0,"Ruido del preprocesador de cppcheck al intentar resolver macros complejas de las cabeceras de terceros (vendor/, excluidas del alcance segun source_code_inventory.csv). No corresponde a codigo propio del servicio."
+cppcheck,toomanyconfigs,informativo,3,information,DESCARTADO,0,0,"Aviso informativo de cppcheck sobre limite de combinaciones #ifdef verificadas; no es un hallazgo de calidad."

@@ -1,0 +1,82 @@
+=== versiones ===
+cmake version 3.22.1
+
+CMake suite maintained and supported by Kitware (kitware.com/cmake).
+g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+Copyright (C) 2021 Free Software Foundation, Inc.
+This is free software; see the source for copying conditions.  There is NO
+warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+1.10.1
+=== configure (Release) ===
+-- The C compiler identification is GNU 11.4.0
+-- The CXX compiler identification is GNU 11.4.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/bin/cc - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- Detecting CXX compiler ABI info
+-- Detecting CXX compiler ABI info - done
+-- Check for working CXX compiler: /usr/bin/c++ - skipped
+-- Detecting CXX compile features
+-- Detecting CXX compile features - done
+-- Looking for pthread.h
+-- Looking for pthread.h - found
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD
+-- Performing Test CMAKE_HAVE_LIBC_PTHREAD - Success
+-- Found Threads: TRUE  
+-- [secuencial] family-record-service v1.0.0 — SIN OpenMP
+-- Configuring done
+-- Generating done
+-- Build files have been written to: /work/build-release
+=== build family-record-service ===
+[1/6] Building CXX object family-record-service/CMakeFiles/family-record-service.dir/src/application/FichaFamiliarService.cpp.o
+[2/6] Building CXX object family-record-service/CMakeFiles/family-record-service.dir/src/infrastructure/TelemetryService.cpp.o
+[3/6] Building CXX object family-record-service/CMakeFiles/family-record-service.dir/src/infrastructure/RabbitFichaPublisher.cpp.o
+[4/6] Building CXX object family-record-service/CMakeFiles/family-record-service.dir/src/main.cpp.o
+[5/6] Building CXX object family-record-service/CMakeFiles/family-record-service.dir/src/infrastructure/FichaFamiliarRepositoryImpl.cpp.o
+[6/6] Linking CXX executable family-record-service/family-record-service
+=== build tests ===
+[1/3] Building CXX object family-record-service/CMakeFiles/family-record-service-tests.dir/src/application/FichaFamiliarService.cpp.o
+[2/3] Building CXX object family-record-service/CMakeFiles/family-record-service-tests.dir/tests/test_ficha_familiar_service.cpp.o
+[3/3] Linking CXX executable family-record-service/family-record-service-tests
+=== run tests ===
+[PASS] crear(): asigna un id
+[PASS] crear(): numeroFicha correcto en la respuesta
+[PASS] crear(): llama guardar() exactamente una vez
+[PASS] crear(): publica exactamente un evento
+[PASS] crear(): evento publicado es 'ficha-creada'
+[PASS] crear(): idempotente -- NO guarda una segunda vez
+[PASS] crear(): idempotente -- NO publica un segundo evento
+[PASS] crear(): idempotente -- retorna la ficha ORIGINAL, no la nueva
+[PASS] crear(): numero_ficha vacio lanza std::invalid_argument
+[PASS] crear(): validacion fallida NO llega a guardar()
+[PASS] actualizar(): sobreescribe campo no vacio
+[PASS] actualizar(): preserva campo vacio en el request (jefeHogar)
+[PASS] actualizar(): preserva campo vacio en el request (direccion)
+[PASS] actualizar(): numero_ficha nunca cambia
+[PASS] actualizar(): publica evento 'ficha-actualizada'
+[PASS] actualizar(): id inexistente lanza std::runtime_error
+[PASS] eliminar(): retorna true cuando el repositorio confirma el borrado
+[PASS] eliminar(): publica 'ficha-eliminada' cuando SI se borro
+[PASS] eliminar(): PROPAGA false cuando el repositorio no pudo borrar (el servicio es correcto)
+[PASS] eliminar(): NO publica 'ficha-eliminada' si el borrado fallo (solo el evento de creacion sigue presente)
+[PASS] eliminar(): id inexistente lanza std::runtime_error
+[PASS] buscarPorId(): encuentra la ficha creada
+[PASS] buscarPorNumero(): encuentra la ficha creada
+[PASS] buscarPorId(): id inexistente lanza std::runtime_error
+[PASS] buscarPorNumero(): numero inexistente lanza std::runtime_error
+[PASS] listarTodas(): vacio cuando no hay fichas
+[PASS] listarTodas(): retorna las 2 fichas creadas
+Todas las verificaciones pasaron.
+=== binary info ===
+bash: line 16: file: command not found
+total 976
+drwxr-xr-x 1 root root   4096 Jul 24 02:35 .
+drwxr-xr-x 1 root root   4096 Jul 24 02:34 ..
+drwxr-xr-x 1 root root   4096 Jul 24 02:34 CMakeFiles
+-rw-r--r-- 1 root root    575 Jul 24 02:34 CTestTestfile.cmake
+-rw-r--r-- 1 root root   1248 Jul 24 02:34 cmake_install.cmake
+-rwxr-xr-x 1 root root 908888 Jul 24 02:35 family-record-service
+-rwxr-xr-x 1 root root  78408 Jul 24 02:35 family-record-service-tests

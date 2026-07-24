@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<pmd-cpd xmlns="https://pmd-code.org/schema/cpd-report"
+         xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         pmdVersion="7.7.0"
+         timestamp="2026-07-24T02:39:35.211674Z"
+         version="1.0.0"
+         xsi:schemaLocation="https://pmd-code.org/schema/cpd-report https://pmd.github.io/schema/cpd-report_1_0_0.xsd">
+   <file path="/work/family-record-service/src/application/FichaFamiliarRequest.hpp"
+         totalNumberOfTokens="25"/>
+   <file path="/work/family-record-service/src/application/FichaFamiliarResponse.hpp"
+         totalNumberOfTokens="35"/>
+   <file path="/work/family-record-service/src/application/FichaFamiliarService.cpp"
+         totalNumberOfTokens="581"/>
+   <file path="/work/family-record-service/src/application/FichaFamiliarService.hpp"
+         totalNumberOfTokens="132"/>
+   <file path="/work/family-record-service/src/domain/FichaEventPublisher.hpp"
+         totalNumberOfTokens="34"/>
+   <file path="/work/family-record-service/src/domain/FichaFamiliar.hpp"
+         totalNumberOfTokens="106"/>
+   <file path="/work/family-record-service/src/domain/FichaFamiliarRepository.hpp"
+         totalNumberOfTokens="104"/>
+   <file path="/work/family-record-service/src/domain/NotFoundException.hpp"
+         totalNumberOfTokens="31"/>
+   <file path="/work/family-record-service/src/infrastructure/ExceptionHandler.hpp"
+         totalNumberOfTokens="164"/>
+   <file path="/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp"
+         totalNumberOfTokens="1028"/>
+   <file path="/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp"
+         totalNumberOfTokens="269"/>
+   <file path="/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp"
+         totalNumberOfTokens="309"/>
+   <file path="/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp"
+         totalNumberOfTokens="109"/>
+   <file path="/work/family-record-service/src/infrastructure/RabbitConfig.hpp"
+         totalNumberOfTokens="12"/>
+   <file path="/work/family-record-service/src/infrastructure/RabbitFichaPublisher.cpp"
+         totalNumberOfTokens="130"/>
+   <file path="/work/family-record-service/src/infrastructure/RabbitFichaPublisher.hpp"
+         totalNumberOfTokens="49"/>
+   <file path="/work/family-record-service/src/infrastructure/TelemetryService.cpp"
+         totalNumberOfTokens="3659"/>
+   <file path="/work/family-record-service/src/infrastructure/TelemetryService.hpp"
+         totalNumberOfTokens="437"/>
+   <file path="/work/family-record-service/src/main.cpp"
+         totalNumberOfTokens="712"/>
+   <file path="/work/shared/include/AmqpConnection.hpp"
+         totalNumberOfTokens="676"/>
+   <file path="/work/shared/include/HttpHelpers.hpp" totalNumberOfTokens="157"/>
+   <file path="/work/shared/include/PostgRestClient.hpp"
+         totalNumberOfTokens="604"/>
+   <duplication lines="8" tokens="59">
+      <file begintoken="4062"
+            column="64"
+            endcolumn="44"
+            endline="172"
+            endtoken="4120"
+            line="165"
+            path="/work/family-record-service/src/infrastructure/TelemetryService.cpp"/>
+      <file begintoken="4225"
+            column="61"
+            endcolumn="38"
+            endline="194"
+            endtoken="4283"
+            line="187"
+            path="/work/family-record-service/src/infrastructure/TelemetryService.cpp"/>
+      <codefragment><![CDATA[         "cpu_system_percent,cpu_idle_percent,cpu_cores_used\n";
+
+    std::vector<HardwareSample> snap;
+    { std::lock_guard<std::mutex> lk(hwMutex_); snap = hwSamples_; }
+
+    for (const auto& s : snap) {
+        f << std::fixed << std::setprecision(1)
+          << s.timestamp       << ',' << s.cpuTotalPercent  << ','
+]]></codefragment>
+   </duplication>
+</pmd-cpd>

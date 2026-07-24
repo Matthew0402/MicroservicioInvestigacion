@@ -1,0 +1,29 @@
+ruta_relativa,componente,categoria,lenguaje,loc,incluido_en_analisis,justificacion
+family-record-service/src/main.cpp,family-record-service,propio,C++,126,SI,Codigo de produccion exclusivo del servicio
+family-record-service/src/application/FichaFamiliarRequest.hpp,family-record-service,propio,C++,10,SI,Codigo de produccion exclusivo del servicio
+family-record-service/src/application/FichaFamiliarResponse.hpp,family-record-service,propio,C++,12,SI,Codigo de produccion exclusivo del servicio
+family-record-service/src/application/FichaFamiliarService.hpp,family-record-service,propio,C++,27,SI,Codigo de produccion exclusivo del servicio
+family-record-service/src/application/FichaFamiliarService.cpp,family-record-service,propio,C++,90,SI,Codigo de produccion exclusivo del servicio; caso de uso principal
+family-record-service/src/domain/FichaEventPublisher.hpp,family-record-service,propio,C++,13,SI,Puerto de dominio (interfaz pura)
+family-record-service/src/domain/FichaFamiliar.hpp,family-record-service,propio,C++,21,SI,Entidad de dominio
+family-record-service/src/domain/FichaFamiliarRepository.hpp,family-record-service,propio,C++,18,SI,Puerto de dominio (interfaz pura)
+family-record-service/src/domain/NotFoundException.hpp,family-record-service,propio,C++,21,SI,Excepcion de dominio
+family-record-service/src/infrastructure/ExceptionHandler.hpp,family-record-service,propio,C++,37,SI,Adaptador infraestructura (manejo de errores HTTP)
+family-record-service/src/infrastructure/FichaFamiliarController.hpp,family-record-service,propio,C++,163,SI,Adaptador infraestructura (rutas HTTP)
+family-record-service/src/infrastructure/FichaFamiliarMapper.hpp,family-record-service,propio,C++,50,SI,Adaptador infraestructura (mapeo JSON<->DTO)
+family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp,family-record-service,propio,C++,19,SI,Adaptador infraestructura (declaracion repositorio PostgREST)
+family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp,family-record-service,propio,C++,53,SI,Adaptador infraestructura (implementacion repositorio PostgREST)
+family-record-service/src/infrastructure/RabbitConfig.hpp,family-record-service,propio,C++,8,SI,Constantes de configuracion AMQP
+family-record-service/src/infrastructure/RabbitFichaPublisher.hpp,family-record-service,propio,C++,15,SI,Adaptador infraestructura (declaracion publicador de eventos)
+family-record-service/src/infrastructure/RabbitFichaPublisher.cpp,family-record-service,propio,C++,28,SI,Adaptador infraestructura (implementacion publicador de eventos)
+family-record-service/src/infrastructure/TelemetryService.hpp,family-record-service,propio,C++,120,SI,Instrumentacion de telemetria (declaracion)
+family-record-service/src/infrastructure/TelemetryService.cpp,family-record-service,propio,C++,505,SI,Instrumentacion de telemetria (implementacion) - modulo mas extenso del servicio
+family-record-service/tests/test_harness.hpp,family-record-service,propio-test,C++,35,SI,Arnes de pruebas propio (macro CHECK)
+family-record-service/tests/fakes.hpp,family-record-service,propio-test,C++,69,SI,Dobles de prueba en memoria (FakeFichaFamiliarRepository/FakeFichaEventPublisher)
+family-record-service/tests/test_ficha_familiar_service.cpp,family-record-service,propio-test,C++,180,SI,Suite de pruebas unitarias de application/FichaFamiliarService
+shared/include/HttpHelpers.hpp,shared (compartido 4 servicios),compartido,C++,28,SI (declarado por separado),Compilado directamente en el binario de family-record-service via target_include_directories; compartido con agendamiento/pacientes/medico-service por lo que no se incluye en el KLOC exclusivo del servicio
+shared/include/PostgRestClient.hpp,shared (compartido 4 servicios),compartido,C++,84,SI (declarado por separado),Idem HttpHelpers.hpp
+shared/include/AmqpConnection.hpp,shared (compartido 4 servicios),compartido,C++,156,SI (declarado por separado),Idem HttpHelpers.hpp; contiene la frontera C/C++ hacia rabbitmq-c (extern "C")
+vendor/httplib.h,vendor,tercero,C++,11224,NO,Biblioteca de terceros (cpp-httplib single-header) - excluida y documentada
+vendor/json.hpp,vendor,tercero,C++,25526,NO,Biblioteca de terceros (nlohmann/json single-header) - excluida y documentada
+vendor/rabbitmq-c/**,vendor,tercero,C,NA (no contado - submodulo completo),NO,Cliente AMQP de terceros (rabbitmq-c) - excluido y documentado; frontera revisada aparte en c_cpp_boundary_review.csv

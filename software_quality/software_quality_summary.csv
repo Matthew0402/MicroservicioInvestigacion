@@ -1,0 +1,19 @@
+variable,nombre,valor_clave,unidad,zona_umbral,umbral_referencia,fuente_csv
+S1,Mantenibilidad (code smells),217.8,smells/KLOC,INFORMATIVO (sin umbral numerico en seccion 13),NA,static_quality_summary.csv
+S2,Deuda tecnica estimada,1426.05,min/KLOC,INFORMATIVO (estimacion propia; sin umbral numerico en seccion 13),NA,static_quality_summary.csv
+S3,Complejidad ciclomatica maxima,17,CCN,WARNING,"aceptable <15; warning 15-30; critico >30",complexity_report.csv;static_quality_summary.csv
+S4,Complejidad cognitiva,NA,NA,NA JUSTIFICADO,Variable Complementaria sin herramienta disponible,static_quality_summary.csv;quality_gate_rules.json
+S5,Duplicacion de codigo,1.0,%,ACEPTABLE,"aceptable <10%; warning 10-20%; critico >20%",duplication_report.csv
+S6,Bugs/defectos potenciales,14.22,bugs/KLOC,INFORMATIVO (sin umbral numerico en seccion 13),NA,static_quality_summary.csv
+S7,Vulnerabilidades estaticas altas/criticas,0,conteo,ACEPTABLE,"aceptable = 0",static_security_report.csv
+S8,Alertas ZAP altas,0,conteo,ACEPTABLE,"aceptable = 0",dynamic_security_zap_report.csv
+S9,Cobertura de lineas,96.8,%,ACEPTABLE,"aceptable >70%; warning 50-70%; critico <50%",coverage_report.csv
+S10,Tasa de aprobacion funcional,100.0,%,ACEPTABLE,"aceptable >95%; warning 90-95%; critico <90%",functional_correctness_matrix.csv
+S11,Robustez ante entradas invalidas,100.0,% casos estables sin crash,ACEPTABLE (complementaria),"15/15 casos estables; 14/15 con codigo+formato totalmente correcto (93.3%)",robustness_test_matrix.csv
+S12,Cobertura de trazabilidad,PARCIAL,categorica,WARNING,"16/20 (80%) requisitos con trazabilidad completa; 4/20 parcial; 0 ausente",traceability_matrix.csv
+S13,Conformidad de API,77.8,% criterios cumplidos,WARNING (complementaria),"7/9 criterios evaluados cumplen totalmente; 2/9 hallazgos de severidad BAJA",api_response_quality_review.csv
+S14,Manejo controlado de errores,93.3,% casos con codigo+formato correcto (100% estables sin fuga/crash),WARNING (complementaria),"15/15 casos de error estables y sin exposicion sensible confirmada; 14/15 con formato de cuerpo consistente",api_response_quality_review.csv;robustness_test_matrix.csv
+A1,Conformidad arquitectonica,9/11,criterios SI (2 PARCIAL),WARNING (sin incumplimiento critico),"0 incumplimientos criticos; 2 observaciones parciales documentadas",architecture_quality_review.csv
+A2,Hallazgos criticos de memoria/ABI,0,conteo,ACEPTABLE,"aceptable = 0; 1 riesgo abierto documentado (no critico, no bloqueante)",memory_safety_report.csv;c_cpp_boundary_review.csv
+META,Version de codigo identificada,SI,booleano,ACEPTABLE,commit 09a7f54033f4f71ae8dc7a70707d8f8a93226893,software_meta.json
+META,Evidencia completa para variables obligatorias,SI,booleano,ACEPTABLE,"S1/S2/S3/S5/S6/S7/S9/S10 con evidencia real; S4 NA justificado",software_meta.json;evidence/

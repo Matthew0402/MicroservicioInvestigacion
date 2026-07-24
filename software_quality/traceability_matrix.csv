@@ -1,0 +1,21 @@
+id_requisito,descripcion,endpoint_o_variable,caso_prueba_o_fuente,resultado,evidencia_ruta,completitud
+REQ-01,Crear ficha familiar de forma idempotente por numero_ficha,POST /fichas,TC-02;TC-03,APROBADO,software_quality/functional_correctness_matrix.csv;evidence/postman/newman_results.json,Completa
+REQ-02,Listar todas las fichas familiares,GET /fichas,TC-10,APROBADO,software_quality/functional_correctness_matrix.csv,Completa
+REQ-03,Buscar ficha familiar por numero_ficha,GET /fichas?numero_ficha=,TC-11;TC-12,APROBADO,software_quality/functional_correctness_matrix.csv,Completa
+REQ-04,Buscar ficha familiar por id (UUID),GET /fichas/:id,TC-13;TC-14;TC-15,APROBADO (con hallazgo de conformidad API-05),software_quality/functional_correctness_matrix.csv;software_quality/api_response_quality_review.csv,Completa
+REQ-05,Actualizar parcialmente una ficha familiar preservando campos no enviados,PATCH /fichas/:id,TC-16;TC-17;TC-18,APROBADO,software_quality/functional_correctness_matrix.csv;family-record-service/tests/test_ficha_familiar_service.cpp,Completa
+REQ-06,Eliminar ficha familiar propagando el resultado real del repositorio,DELETE /fichas/:id,TC-20;TC-21;TC-22,APROBADO,software_quality/functional_correctness_matrix.csv;software_quality/architecture_quality_review.csv,Completa
+REQ-07,Healthcheck del servicio,GET /health,TC-01,APROBADO,software_quality/functional_correctness_matrix.csv,Completa
+REQ-08,Estado del subsistema de telemetria,GET /telemetry/status,TC-19,APROBADO,software_quality/functional_correctness_matrix.csv,Completa
+REQ-09,Validacion de campos obligatorios y tipos de entrada,POST /fichas; PATCH /fichas/:id,TC-04;TC-05;TC-06;TC-07;TC-08;TC-18,APROBADO,software_quality/functional_correctness_matrix.csv;software_quality/robustness_test_matrix.csv,Completa
+REQ-10,Manejo controlado de errores (codigo HTTP correcto + sin exposicion sensible),Todos los endpoints,TC-04;TC-12;TC-14;TC-17;TC-21;TC-22,APROBADO CON 1 HALLAZGO (formato de error inconsistente en rutas no matcheadas),software_quality/api_response_quality_review.csv (API-05;API-09),Parcial
+REQ-11,Robustez ante entradas invalidas/limite (S11),Todos los endpoints POST/PATCH/GET,15 casos en robustness_test_matrix.csv,APROBADO (15/15 estable),software_quality/robustness_test_matrix.csv,Completa
+REQ-12,Ausencia de inyeccion de parametros hacia PostgREST (S7),GET /fichas?numero_ficha=; POST /fichas,TC-23;TC-24,HALLAZGO CONFIRMADO SEVERIDAD MEDIA (SEC-01),software_quality/static_security_report.csv,Parcial
+REQ-13,Seguridad dinamica sin alertas altas (S8),Todos los endpoints,ZAP baseline + active scan,APROBADO (0 alertas altas/medias de 69),software_quality/dynamic_security_zap_report.csv,Completa
+REQ-14,Cobertura de pruebas >70% de lineas (S9),family-record-service/src completo,gcov/lcov sobre binario real + trafico HTTP real,APROBADO (96.8%),software_quality/coverage_report.csv,Completa
+REQ-15,Conformidad con arquitectura hexagonal (A1),domain/application/infrastructure,Revision manual de codigo,APROBADO CON 2 OBSERVACIONES PARCIALES (exposicion de detalle en 502; fiabilidad de publish AMQP),software_quality/architecture_quality_review.csv,Parcial
+REQ-16,Seguridad de memoria y frontera C/C++ (A2),shared/include/AmqpConnection.hpp + binario completo,ASan/UBSan (unitaria + integracion real),APROBADO (0 hallazgos criticos) CON 1 RIESGO ABIERTO DOCUMENTADO (ausencia de publisher confirms AMQP),software_quality/memory_safety_report.csv;software_quality/c_cpp_boundary_review.csv,Parcial
+REQ-17,Calidad estatica: mantenibilidad/deuda/defectos potenciales (S1/S2/S6),family-record-service/src,clang-tidy + cppcheck,RECOLECTADO (291 code smells; 19 bugs potenciales; 0 bloqueantes),software_quality/static_quality_summary.csv;software_quality/evidence/static_analysis_findings_detail.csv,Completa
+REQ-18,Duplicacion de codigo <10% (S5),family-record-service/src + shared/include,PMD-CPD,APROBADO (1.0%),software_quality/duplication_report.csv,Completa
+REQ-19,Complejidad ciclomatica maxima <30 (S3),family-record-service/src,lizard,"APROBADO (max=17, zona warning 15-30)",software_quality/complexity_report.csv;software_quality/static_quality_summary.csv,Completa
+REQ-20,Version de codigo identificada de forma exacta (commit/tag),family-record-service (microservicios/secuencial),git log,APROBADO,software_quality/software_meta.json,Completa

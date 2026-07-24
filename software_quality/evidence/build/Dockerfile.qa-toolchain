@@ -1,0 +1,15 @@
+FROM ubuntu:22.04
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    cmake ninja-build g++ gcc \
+    librabbitmq-dev libssl-dev \
+    clang-tidy cppcheck \
+    lcov gcovr \
+    default-jre-headless \
+    git curl unzip wget ca-certificates \
+    python3 python3-pip \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /work

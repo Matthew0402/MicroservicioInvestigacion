@@ -1,0 +1,77 @@
+{
+  "microservicio": "family-record-service",
+  "grupo": "Grupo #1",
+  "responsabilidad_funcional": "Ficha familiar y composicion del hogar",
+  "version_evaluada": {
+    "repositorio_local": "microservicios/secuencial",
+    "control_de_versiones": "git (repositorio local, sin remoto configurado)",
+    "commit_hash": "09a7f54033f4f71ae8dc7a70707d8f8a93226893",
+    "commit_hash_corto": "09a7f54",
+    "rama": "master",
+    "fecha_commit": "2026-07-22T14:33:15-05:00",
+    "mensaje_commit": "Fix: clasificacion de errores, DELETE silencioso y condicion de carrera AMQP",
+    "estado_working_tree_al_evaluar": "limpio (git status: nothing to commit, working tree clean) - se evalua exactamente el contenido de este commit",
+    "commit_anterior_relevante": "4e6d829 (Baseline: estado heredado del prototipo eHealth System (secuencial))"
+  },
+  "lenguaje": {
+    "principal": "C++20",
+    "frontera_c": "rabbitmq-c (biblioteca C vendorizada, enlazada via extern \"C\" a traves de shared/include/AmqpConnection.hpp)"
+  },
+  "build": {
+    "sistema": "CMake >= 3.16 + Ninja (o Unix Makefiles)",
+    "compilador_objetivo": "g++ sobre ubuntu:22.04 (segun family-record-service/Dockerfile)",
+    "compilador_version_verificada": "g++ (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0 ; CMake 3.22.1 ; Ninja 1.10.1 (verificado en evidence/build/build_release.log, contenedor qa-toolchain:22.04 basado en ubuntu:22.04)",
+    "flags_release": "-O2 -DNDEBUG (perfil Release, definido en family-record-service/CMakeLists.txt)",
+    "flags_debug": "-O0 -g",
+    "flags_relwithdebinfo": "-O2 -g -pg",
+    "openmp": "explicitamente desactivado en la version secuencial (no se define OPENMP_ENABLED)",
+    "contexto_de_build": "microservicios/secuencial/ (CMakeLists.txt raiz orquesta shared/ + family-record-service/; el servicio depende de shared/ y de vendor/httplib.h, vendor/json.hpp, vendor/rabbitmq-c)"
+  },
+  "arquitectura": "Hexagonal (domain / application / infrastructure), igual patron que agendamiento-service, pacientes-service y medico-service del mismo monorepo",
+  "alcance_de_analisis": {
+    "incluido": [
+      "microservicios/secuencial/family-record-service/src/** (codigo propio y exclusivo del servicio)",
+      "microservicios/secuencial/family-record-service/tests/** (suite de pruebas unitarias propia)",
+      "microservicios/secuencial/shared/include/*.hpp (codigo compartido con otros 3 microservicios, pero compilado directamente dentro del binario de family-record-service; se declara y mide por separado, ver source_code_inventory.csv)"
+    ],
+    "excluido_y_justificacion": [
+      "microservicios/secuencial/vendor/httplib.h — biblioteca de terceros (single-header HTTP), no autoria del equipo, 11224 lineas",
+      "microservicios/secuencial/vendor/json.hpp — biblioteca de terceros (nlohmann/json single-header), no autoria del equipo, 25526 lineas",
+      "microservicios/secuencial/vendor/rabbitmq-c/** — cliente AMQP de terceros (submodulo vendorizado), no autoria del equipo",
+      "microservicios/secuencial/agendamiento-service, pacientes-service, medico-service — microservicios distintos, fuera de la unidad de analisis asignada (Grupo #1 = family-record-service, seccion 5 de CLAUDE.md)",
+      "microservicios/paralelo/family-record-service — reimplementacion paralela (OpenMP) del mismo servicio; es una pieza de codigo distinta (estructura controllers/database/dto/... en vez de domain/application/infrastructure) que pertenece al experimento de rendimiento, no a esta evaluacion de calidad"
+    ],
+    "regla_de_normalizacion_kloc": "El LOC base para normalizar S1/S2/S6/S7 por KLOC es el de microservicios/secuencial/family-record-service/src (codigo de produccion exclusivo del servicio). El codigo de tests/ y el codigo compartido de shared/include se analizan y reportan por separado para no inflar ni diluir artificialmente la densidad de hallazgos del servicio (ver data_dictionary_software.csv)."
+  },
+  "endpoints_evaluados": [
+    { "metodo": "POST",   "ruta": "/fichas",              "descripcion": "Crear ficha familiar (idempotente por numero_ficha)" },
+    { "metodo": "GET",    "ruta": "/fichas",               "descripcion": "Listar todas las fichas familiares" },
+    { "metodo": "GET",    "ruta": "/fichas?numero_ficha=", "descripcion": "Buscar ficha familiar por numero_ficha" },
+    { "metodo": "GET",    "ruta": "/fichas/:id",           "descripcion": "Buscar ficha familiar por id (UUID)" },
+    { "metodo": "PATCH",  "ruta": "/fichas/:id",           "descripcion": "Actualizar ficha familiar (campos parciales)" },
+    { "metodo": "DELETE", "ruta": "/fichas/:id",           "descripcion": "Eliminar ficha familiar" },
+    { "metodo": "GET",    "ruta": "/health",               "descripcion": "Healthcheck del servicio" },
+    { "metodo": "GET",    "ruta": "/telemetry/status",     "descripcion": "Estado del subsistema de telemetria (Q1)" }
+  ],
+  "herramientas_y_versiones": {
+    "clang-tidy": "Ubuntu LLVM version 14.0.0 (contenedor qa-toolchain:22.04, ver evidence/clang_tidy/clang_tidy_output.txt)",
+    "cppcheck": "2.7 (contenedor qa-toolchain:22.04, ver evidence/cppcheck/cppcheck_report.xml)",
+    "lizard": "1.23.0 (instalado localmente, verificado con `lizard --version`)",
+    "pmd_cpd": "PMD 7.7.0 (descargado en tiempo de ejecucion dentro del contenedor qa-toolchain:22.04, ver evidence/pmd_cpd/cpd_report.xml)",
+    "gcov_lcov": "gcov 11.4.0 + lcov 1.14 (contenedor qa-toolchain:22.04, ver evidence/gcov_lcov/)",
+    "postman_newman": "postman/newman:latest (imagen Docker oficial, digest sha256:d9b5e780ead0026bbb37f3759cd7b10fc8a88cd4030c8266a7c5e343d75a5198), coleccion en evidence/postman/family-record-service.postman_collection.json",
+    "owasp_zap": "OWASP ZAP 2.17.0 (imagen Docker zaproxy/zap-stable), baseline (zap-baseline.py) + active scan via API REST, ver evidence/zap/",
+    "sanitizers": "AddressSanitizer + UndefinedBehaviorSanitizer via g++ 11.4.0 -fsanitize=address,undefined (contenedor qa-toolchain:22.04), ver evidence/sanitizers/",
+    "R": "R 4.4.1 (imagen Docker rocker/tidyverse:4.4.1), paquetes: dplyr, readr, jsonlite, ggplot2, knitr; ver scripts_R/sessionInfo_R.txt",
+    "sonarqube": "NO EJECUTADO — justificacion: SonarQube Community Edition no incluye analizador nativo de C/C++ (capacidad reservada a SonarQube Developer Edition / SonarCloud). La alternativa comunitaria no oficial (plugin sonar-cxx) fue evaluada y descartada por el equipo por riesgo de incompatibilidad de versiones y tiempo de configuracion no proporcional al beneficio, dada la disponibilidad de fuentes alternativas explicitamente permitidas por la matriz S1-S14 (clang-tidy, cppcheck, lizard). Ver regla de validacion 11."
+  },
+  "ruleset_documentado": {
+    "clang-tidy": "checks: bugprone-*,cert-*,cppcoreguidelines-*,performance-*,readability-*,modernize-*,clang-analyzer-*  (perfil registrado en software_quality/evidence/clang_tidy/.clang-tidy)",
+    "cppcheck": "--enable=all --inconclusive --std=c++20 --language=c++ (supresiones documentadas en software_quality/evidence/cppcheck/)",
+    "lizard": "umbral CCN por defecto = 15, longitud de funcion por defecto = 1000 (lizard estandar)",
+    "pmd_cpd": "--minimum-tokens 50 --language cpp"
+  },
+  "notas": [
+    "Este archivo se actualiza incrementalmente conforme avanzan las fases de la evaluacion (build, analisis estatico, cobertura, seguridad dinamica, sanitizers, R). Los campos PENDIENTE_FASE_N se completan con datos reales al ejecutar cada fase; no se completan con datos ilustrativos (regla de validacion 12/13)."
+  ]
+}

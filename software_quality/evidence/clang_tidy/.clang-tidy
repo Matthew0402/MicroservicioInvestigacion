@@ -1,0 +1,21 @@
+---
+# Ruleset documentado para family-record-service (commit 09a7f54033f4f71ae8dc7a70707d8f8a93226893)
+# Perfil: bugprone + cert + cppcoreguidelines + performance + readability + modernize + clang-analyzer
+# Se excluyen checks de nombrado (naming) para no generar ruido sobre un codigo ya
+# estable en convenciones propias del equipo (documentado, no oculta hallazgos de fondo).
+Checks: >
+  -*,
+  bugprone-*,
+  cert-*,
+  cppcoreguidelines-*,
+  performance-*,
+  readability-*,
+  modernize-*,
+  clang-analyzer-*,
+  -readability-identifier-naming,
+  -readability-magic-numbers,
+  -cppcoreguidelines-avoid-magic-numbers
+
+WarningsAsErrors: ''
+HeaderFilterRegex: 'family-record-service/src/.*'
+FormatStyle: none

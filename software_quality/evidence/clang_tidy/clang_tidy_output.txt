@@ -1,0 +1,1206 @@
+Ubuntu LLVM version 14.0.0
+  
+  Optimized build.
+  Default target: x86_64-pc-linux-gnu
+  Host CPU: znver3
+########## family-record-service/src/application/FichaFamiliarService.cpp ##########
+72693 warnings generated.
+145386 warnings generated.
+/work/family-record-service/src/application/../domain/FichaEventPublisher.hpp:7:7: warning: class 'FichaEventPublisher' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class FichaEventPublisher {
+      ^
+/work/family-record-service/src/application/../domain/FichaFamiliar.hpp:16:33: warning: statement should be inside braces [readability-braces-around-statements]
+        if (numeroFicha.empty())   throw std::invalid_argument("numero_ficha es requerido");
+                                ^
+                                 {
+/work/family-record-service/src/application/../domain/FichaFamiliar.hpp:17:35: warning: statement should be inside braces [readability-braces-around-statements]
+        if (nombreFamilia.empty()) throw std::invalid_argument("nombre_familia es requerido");
+                                  ^
+                                   {
+/work/family-record-service/src/application/../domain/FichaFamiliar.hpp:18:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (jefeHogar.empty())     throw std::invalid_argument("jefe_hogar es requerido");
+                              ^
+                               {
+/work/family-record-service/src/application/../domain/FichaFamiliar.hpp:19:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (direccion.empty())     throw std::invalid_argument("direccion es requerida");
+                              ^
+                               {
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:8:7: warning: class 'FichaFamiliarRepository' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class FichaFamiliarRepository {
+      ^
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:12:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::optional<FichaFamiliar> buscarPorId(const std::string& id)                  = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+            auto                                                            -> std::optional<FichaFamiliar>
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:12:73: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    virtual std::optional<FichaFamiliar> buscarPorId(const std::string& id)                  = 0;
+                                                                        ^
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:13:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::optional<FichaFamiliar> buscarPorNumero(const std::string& numeroFicha)     = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+            auto                                                                         -> std::optional<FichaFamiliar>
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:14:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::vector<FichaFamiliar>   listarTodas()                                       = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+            auto                                       -> std::vector<FichaFamiliar>
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:15:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual FichaFamiliar                guardar(const FichaFamiliar& ficha)                 = 0;
+            ~~~~~~~~~~~~~                ^
+            auto                                                             -> FichaFamiliar
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:16:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual bool                         actualizar(const FichaFamiliar& ficha)              = 0;
+            ~~~~                         ^
+            auto                                                                -> bool
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:17:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual bool                         eliminar(const std::string& id)                     = 0;
+            ~~~~                         ^
+            auto                                                         -> bool
+/work/family-record-service/src/application/../domain/FichaFamiliarRepository.hpp:17:70: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    virtual bool                         eliminar(const std::string& id)                     = 0;
+                                                                     ^
+/work/family-record-service/src/application/FichaFamiliarService.cpp:11:45: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+FichaFamiliarResponse FichaFamiliarService::crear(const FichaFamiliarRequest& req) {
+~~~~~~~~~~~~~~~~~~~~~                       ^
+auto                                                                               -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.cpp:14:30: warning: statement should be inside braces [readability-braces-around-statements]
+    if (existing.has_value())
+                             ^
+                              {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:26:45: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+FichaFamiliarResponse FichaFamiliarService::actualizar(const std::string& id,
+~~~~~~~~~~~~~~~~~~~~~                       ^
+auto
+/work/family-record-service/src/application/FichaFamiliarService.cpp:26:75: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+FichaFamiliarResponse FichaFamiliarService::actualizar(const std::string& id,
+                                                                          ^
+/work/family-record-service/src/application/FichaFamiliarService.cpp:29:31: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!existing.has_value())
+                              ^
+                               {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:34:36: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!req.nombreFamilia.empty()) ficha.nombreFamilia = req.nombreFamilia;
+                                   ^
+                                    {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:35:32: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!req.jefeHogar.empty())     ficha.jefeHogar     = req.jefeHogar;
+                               ^
+                                {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:36:32: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!req.direccion.empty())     ficha.direccion     = req.direccion;
+                               ^
+                                {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:45:28: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+bool FichaFamiliarService::eliminar(const std::string& id) {
+~~~~                       ^
+auto                                                       -> bool
+/work/family-record-service/src/application/FichaFamiliarService.cpp:45:56: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+bool FichaFamiliarService::eliminar(const std::string& id) {
+                                                       ^
+/work/family-record-service/src/application/FichaFamiliarService.cpp:47:31: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!existing.has_value())
+                              ^
+                               {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:50:10: warning: variable name 'ok' is too short, expected at least 3 characters [readability-identifier-length]
+    bool ok = repo_->eliminar(id);
+         ^
+/work/family-record-service/src/application/FichaFamiliarService.cpp:51:12: warning: statement should be inside braces [readability-braces-around-statements]
+    if (ok) publisher_->publicar(existing.value(), "ficha-eliminada");
+           ^
+            {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:56:45: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+FichaFamiliarResponse FichaFamiliarService::buscarPorId(const std::string& id) {
+~~~~~~~~~~~~~~~~~~~~~                       ^
+auto                                                                           -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.cpp:56:76: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+FichaFamiliarResponse FichaFamiliarService::buscarPorId(const std::string& id) {
+                                                                           ^
+/work/family-record-service/src/application/FichaFamiliarService.cpp:58:28: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!ficha.has_value())
+                           ^
+                            {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:63:45: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+FichaFamiliarResponse FichaFamiliarService::buscarPorNumero(const std::string& numeroFicha) {
+~~~~~~~~~~~~~~~~~~~~~                       ^
+auto                                                                                        -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.cpp:65:28: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!ficha.has_value())
+                           ^
+                            {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:70:58: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::vector<FichaFamiliarResponse> FichaFamiliarService::listarTodas() {
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                       ^
+auto                                                                   -> std::vector<FichaFamiliarResponse>
+/work/family-record-service/src/application/FichaFamiliarService.cpp:74:16: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    for (auto& f : fichas) result.push_back(toResponse(f));
+               ^
+/work/family-record-service/src/application/FichaFamiliarService.cpp:74:27: warning: statement should be inside braces [readability-braces-around-statements]
+    for (auto& f : fichas) result.push_back(toResponse(f));
+                          ^
+                           {
+/work/family-record-service/src/application/FichaFamiliarService.cpp:79:37: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+FichaFamiliar FichaFamiliarService::fromRequest(const FichaFamiliarRequest& req) {
+~~~~~~~~~~~~~                       ^
+auto                                                                             -> FichaFamiliar
+/work/family-record-service/src/application/FichaFamiliarService.cpp:80:19: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    FichaFamiliar f;
+                  ^
+/work/family-record-service/src/application/FichaFamiliarService.cpp:88:45: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+FichaFamiliarResponse FichaFamiliarService::toResponse(const FichaFamiliar& f) {
+~~~~~~~~~~~~~~~~~~~~~                       ^
+auto                                                                           -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.cpp:88:77: warning: parameter name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+FichaFamiliarResponse FichaFamiliarService::toResponse(const FichaFamiliar& f) {
+                                                                            ^
+/work/family-record-service/src/application/FichaFamiliarService.hpp:14:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              crear(const FichaFamiliarRequest& req);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                      -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:15:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              actualizar(const std::string& id, const FichaFamiliarRequest& req);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                                                  -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:15:70: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    FichaFamiliarResponse              actualizar(const std::string& id, const FichaFamiliarRequest& req);
+                                                                     ^
+/work/family-record-service/src/application/FichaFamiliarService.hpp:16:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    bool                               eliminar(const std::string& id);
+    ~~~~                               ^
+    auto                                                               -> bool
+/work/family-record-service/src/application/FichaFamiliarService.hpp:16:68: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    bool                               eliminar(const std::string& id);
+                                                                   ^
+/work/family-record-service/src/application/FichaFamiliarService.hpp:17:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              buscarPorId(const std::string& id);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                  -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:17:71: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    FichaFamiliarResponse              buscarPorId(const std::string& id);
+                                                                      ^
+/work/family-record-service/src/application/FichaFamiliarService.hpp:18:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              buscarPorNumero(const std::string& numeroFicha);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                               -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:19:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::vector<FichaFamiliarResponse> listarTodas();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+    auto                                             -> std::vector<FichaFamiliarResponse>
+/work/family-record-service/src/application/FichaFamiliarService.hpp:25:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static FichaFamiliar         fromRequest(const FichaFamiliarRequest& req);
+           ~~~~~~~~~~~~~         ^
+           auto                                                               -> FichaFamiliar
+/work/family-record-service/src/application/FichaFamiliarService.hpp:26:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static FichaFamiliarResponse toResponse(const FichaFamiliar& f);
+           ~~~~~~~~~~~~~~~~~~~~~ ^
+           auto                                                     -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:26:66: warning: parameter name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    static FichaFamiliarResponse toResponse(const FichaFamiliar& f);
+                                                                 ^
+Suppressed 145284 warnings (145280 in non-user code, 4 with check filters).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+########## family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp ##########
+191311 warnings generated.
+/work/family-record-service/src/domain/FichaFamiliar.hpp:16:33: warning: statement should be inside braces [readability-braces-around-statements]
+        if (numeroFicha.empty())   throw std::invalid_argument("numero_ficha es requerido");
+                                ^
+                                 {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:17:35: warning: statement should be inside braces [readability-braces-around-statements]
+        if (nombreFamilia.empty()) throw std::invalid_argument("nombre_familia es requerido");
+                                  ^
+                                   {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:18:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (jefeHogar.empty())     throw std::invalid_argument("jefe_hogar es requerido");
+                              ^
+                               {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:19:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (direccion.empty())     throw std::invalid_argument("direccion es requerida");
+                              ^
+                               {
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:8:7: warning: class 'FichaFamiliarRepository' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class FichaFamiliarRepository {
+      ^
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:12:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::optional<FichaFamiliar> buscarPorId(const std::string& id)                  = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+            auto                                                            -> std::optional<FichaFamiliar>
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:12:73: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    virtual std::optional<FichaFamiliar> buscarPorId(const std::string& id)                  = 0;
+                                                                        ^
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:13:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::optional<FichaFamiliar> buscarPorNumero(const std::string& numeroFicha)     = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+            auto                                                                         -> std::optional<FichaFamiliar>
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:14:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::vector<FichaFamiliar>   listarTodas()                                       = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+            auto                                       -> std::vector<FichaFamiliar>
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:15:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual FichaFamiliar                guardar(const FichaFamiliar& ficha)                 = 0;
+            ~~~~~~~~~~~~~                ^
+            auto                                                             -> FichaFamiliar
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:16:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual bool                         actualizar(const FichaFamiliar& ficha)              = 0;
+            ~~~~                         ^
+            auto                                                                -> bool
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:17:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual bool                         eliminar(const std::string& id)                     = 0;
+            ~~~~                         ^
+            auto                                                         -> bool
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:17:70: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    virtual bool                         eliminar(const std::string& id)                     = 0;
+                                                                     ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:10:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline std::string jsonStr(const nlohmann::json& j, const std::string& key) {
+           ~~~~~~~~~~~ ^
+           auto                                                                 -> std::string
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:10:54: warning: parameter name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    inline std::string jsonStr(const nlohmann::json& j, const std::string& key) {
+                                                     ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:11:50: warning: statement should be inside braces [readability-braces-around-statements]
+        if (!j.contains(key) || j[key].is_null()) return "";
+                                                 ^
+                                                  {
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:16:26: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline FichaFamiliar fromJson(const nlohmann::json& j) {
+           ~~~~~~~~~~~~~ ^
+           auto                                            -> FichaFamiliar
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:16:57: warning: parameter name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    inline FichaFamiliar fromJson(const nlohmann::json& j) {
+                                                        ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:17:23: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+        FichaFamiliar f;
+                      ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:29:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline nlohmann::json toJson(const FichaFamiliar& f) {
+           ~~~~~~~~~~~~~~ ^
+           auto                                          -> nlohmann::json
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:29:55: warning: parameter name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    inline nlohmann::json toJson(const FichaFamiliar& f) {
+                                                      ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:30:24: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+        nlohmann::json j;
+                       ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:39:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline nlohmann::json responseToJson(const FichaFamiliarResponse& r) {
+           ~~~~~~~~~~~~~~ ^
+           auto                                                          -> nlohmann::json
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:39:71: warning: parameter name 'r' is too short, expected at least 3 characters [readability-identifier-length]
+    inline nlohmann::json responseToJson(const FichaFamiliarResponse& r) {
+                                                                      ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:9:59: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::optional<FichaFamiliar> FichaFamiliarRepositoryImpl::buscarPorId(
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~                              ^
+auto
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:10:24: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    const std::string& id) {
+                       ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:12:10: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    auto j = client_->getOne("ficha_familiar", "id=eq." + id);
+         ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:13:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (j.is_null()) return std::nullopt;
+                    ^
+                     {
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:18:59: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::optional<FichaFamiliar> FichaFamiliarRepositoryImpl::buscarPorNumero(
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~                              ^
+auto
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:20:10: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    auto j = client_->getOne("ficha_familiar", "numero_ficha=eq." + numeroFicha);
+         ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:21:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (j.is_null()) return std::nullopt;
+                    ^
+                     {
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:26:57: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::vector<FichaFamiliar> FichaFamiliarRepositoryImpl::listarTodas() {
+~~~~~~~~~~~~~~~~~~~~~~~~~~                              ^
+auto                                                                  -> std::vector<FichaFamiliar>
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:30:16: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    for (auto& j : arr) result.push_back(FichaFamiliarMapper::fromJson(j));
+               ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:30:24: warning: statement should be inside braces [readability-braces-around-statements]
+    for (auto& j : arr) result.push_back(FichaFamiliarMapper::fromJson(j));
+                       ^
+                        {
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:35:44: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+FichaFamiliar FichaFamiliarRepositoryImpl::guardar(const FichaFamiliar& ficha) {
+~~~~~~~~~~~~~                              ^
+auto                                                                           -> FichaFamiliar
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:36:10: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    auto j = client_->insert("ficha_familiar", FichaFamiliarMapper::toJson(ficha));
+         ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:37:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (j.is_null())
+                    ^
+                     {
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:43:35: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+bool FichaFamiliarRepositoryImpl::actualizar(const FichaFamiliar& ficha) {
+~~~~                              ^
+auto                                                                     -> bool
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:51:35: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+bool FichaFamiliarRepositoryImpl::eliminar(const std::string& id) {
+~~~~                              ^
+auto                                                              -> bool
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.cpp:51:63: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+bool FichaFamiliarRepositoryImpl::eliminar(const std::string& id) {
+                                                              ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:10:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::optional<FichaFamiliar> buscarPorId(const std::string& id)              override;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+    auto                                                            -> std::optional<FichaFamiliar>
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:10:65: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    std::optional<FichaFamiliar> buscarPorId(const std::string& id)              override;
+                                                                ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:11:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::optional<FichaFamiliar> buscarPorNumero(const std::string& numeroFicha) override;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+    auto                                                                         -> std::optional<FichaFamiliar>
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:12:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::vector<FichaFamiliar>   listarTodas()                                   override;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+    auto                                       -> std::vector<FichaFamiliar>
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:13:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliar                guardar(const FichaFamiliar& ficha)             override;
+    ~~~~~~~~~~~~~                ^
+    auto                                                             -> FichaFamiliar
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:14:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    bool                         actualizar(const FichaFamiliar& ficha)          override;
+    ~~~~                         ^
+    auto                                                                -> bool
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:15:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    bool                         eliminar(const std::string& id)                 override;
+    ~~~~                         ^
+    auto                                                         -> bool
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:15:62: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    bool                         eliminar(const std::string& id)                 override;
+                                                             ^
+Suppressed 191359 warnings (191260 in non-user code, 96 NOLINT, 3 with check filters).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+########## family-record-service/src/infrastructure/RabbitFichaPublisher.cpp ##########
+140560 warnings generated.
+/work/family-record-service/src/domain/FichaEventPublisher.hpp:7:7: warning: class 'FichaEventPublisher' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class FichaEventPublisher {
+      ^
+/work/family-record-service/src/domain/FichaFamiliar.hpp:16:33: warning: statement should be inside braces [readability-braces-around-statements]
+        if (numeroFicha.empty())   throw std::invalid_argument("numero_ficha es requerido");
+                                ^
+                                 {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:17:35: warning: statement should be inside braces [readability-braces-around-statements]
+        if (nombreFamilia.empty()) throw std::invalid_argument("nombre_familia es requerido");
+                                  ^
+                                   {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:18:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (jefeHogar.empty())     throw std::invalid_argument("jefe_hogar es requerido");
+                              ^
+                               {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:19:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (direccion.empty())     throw std::invalid_argument("direccion es requerida");
+                              ^
+                               {
+Suppressed 140650 warnings (140552 in non-user code, 95 NOLINT, 3 with check filters).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+########## family-record-service/src/infrastructure/TelemetryService.cpp ##########
+122228 warnings generated.
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:20:1: warning: duplicate include [readability-duplicate-include]
+#  include <fstream>
+^~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:31:45: warning: 2 adjacent parameters of 'TelemetryService' of similar type ('int') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+    std::string scenario, std::string mode, int threads, int totalReqs)
+                                            ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:31:49: note: the first parameter in the range is 'threads'
+    std::string scenario, std::string mode, int threads, int totalReqs)
+                                                ^~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:31:62: note: the last parameter in the range is 'totalReqs'
+    std::string scenario, std::string mode, int threads, int totalReqs)
+                                                             ^~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:58:33: warning: variable name 'lk' is too short, expected at least 3 characters [readability-identifier-length]
+    std::lock_guard<std::mutex> lk(recordsMutex_);
+                                ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:69:20: warning: statement should be inside braces [readability-braces-around-statements]
+    if (finalized_) return;
+                   ^
+                    {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:74:35: warning: statement should be inside braces [readability-braces-around-statements]
+    if (monitorThread_.joinable()) monitorThread_.join();
+                                  ^
+                                   {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:77:61: warning: statement should be inside braces [readability-braces-around-statements]
+    if (endTime_ == std::chrono::system_clock::time_point{}) markEnd();
+                                                            ^
+                                                             {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:93:19: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ofstream f(path);
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:100:35: warning: variable name 'lk' is too short, expected at least 3 characters [readability-identifier-length]
+    { std::lock_guard<std::mutex> lk(recordsMutex_); snapshot = records_; }
+                                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:103:22: warning: variable name 'r' is too short, expected at least 3 characters [readability-identifier-length]
+    for (const auto& r : snapshot) {
+                     ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:123:19: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ofstream f(path);
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:130:35: warning: variable name 'lk' is too short, expected at least 3 characters [readability-identifier-length]
+    { std::lock_guard<std::mutex> lk(recordsMutex_); snapshot = records_; }
+                                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:134:22: warning: variable name 'r' is too short, expected at least 3 characters [readability-identifier-length]
+    for (const auto& r : snapshot)
+                     ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:134:35: warning: statement should be inside braces [readability-braces-around-statements]
+    for (const auto& r : snapshot)
+                                  ^
+                                   {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:135:78: warning: statement should be inside braces [readability-braces-around-statements]
+        if (std::find(labels.begin(), labels.end(), r.label) == labels.end())
+                                                                             ^
+                                                                              {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:138:47: warning: parameter name 's' is too short, expected at least 3 characters [readability-identifier-length]
+    auto writeRow = [&](const AggregateStats& s) {
+                                              ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:149:26: warning: variable name 'r' is too short, expected at least 3 characters [readability-identifier-length]
+        for (const auto& r : snapshot)
+                         ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:149:39: warning: statement should be inside braces [readability-braces-around-statements]
+        for (const auto& r : snapshot)
+                                      ^
+                                       {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:150:32: warning: statement should be inside braces [readability-braces-around-statements]
+            if (r.label == lbl) subset.push_back(r);
+                               ^
+                                {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:161:19: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ofstream f(path);
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:168:35: warning: variable name 'lk' is too short, expected at least 3 characters [readability-identifier-length]
+    { std::lock_guard<std::mutex> lk(hwMutex_); snap = hwSamples_; }
+                                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:170:22: warning: variable name 's' is too short, expected at least 3 characters [readability-identifier-length]
+    for (const auto& s : snap) {
+                     ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:183:19: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ofstream f(path);
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:190:35: warning: variable name 'lk' is too short, expected at least 3 characters [readability-identifier-length]
+    { std::lock_guard<std::mutex> lk(hwMutex_); snap = hwSamples_; }
+                                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:192:22: warning: variable name 's' is too short, expected at least 3 characters [readability-identifier-length]
+    for (const auto& s : snap) {
+                     ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:205:19: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ofstream f(path);
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:211:5: warning: multiple declarations in a single statement reduces readability [readability-isolate-declaration]
+    int64_t totalSamples = 0, errorCount = 0;
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:213:37: warning: variable name 'lk' is too short, expected at least 3 characters [readability-identifier-length]
+        std::lock_guard<std::mutex> lk(recordsMutex_);
+                                    ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:215:26: warning: variable name 'r' is too short, expected at least 3 characters [readability-identifier-length]
+        for (const auto& r : records_) if (!r.success) ++errorCount;
+                         ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:215:39: warning: statement should be inside braces [readability-braces-around-statements]
+        for (const auto& r : records_) if (!r.success) ++errorCount;
+                                      ^
+                                       {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:215:55: warning: statement should be inside braces [readability-braces-around-statements]
+        for (const auto& r : records_) if (!r.success) ++errorCount;
+                                                      ^
+                                                       {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:220:48: warning: narrowing conversion from 'std::chrono::duration<long, std::ratio<1, 1000>>::rep' (aka 'long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        ? static_cast<double>(totalSamples) / (durationMs / 1000.0) : 0.0;
+                                               ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:229:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "  \"run_id\": \""   << runTag_ << "\",\n"
+         ^~~~~~~~~~~~~~~~~~
+         R"(  "run_id": ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:231:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "    \"name\": \""   << scenario_ << "\",\n"
+         ^~~~~~~~~~~~~~~~~~
+         R"(    "name": ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:238:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "    \"execution\": \""   << mode_ << "\",\n"
+         ^~~~~~~~~~~~~~~~~~~~~~~
+         R"(    "execution": ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:260:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "    \"platform\": \""
+         ^~~~~~~~~~~~~~~~~~~~~~
+         R"(    "platform": ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:276:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "    \"start\": \""  << formatTimestamp(startTime_) << "\",\n"
+         ^~~~~~~~~~~~~~~~~~~
+         R"(    "start": ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:277:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "    \"end\": \""    << formatTimestamp(endTime_)   << "\",\n"
+         ^~~~~~~~~~~~~~~~~
+         R"(    "end": ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:285:62: warning: narrowing conversion from 'int64_t' (aka 'long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+      << (totalSamples > 0 ? static_cast<double>(errorCount)/totalSamples*100.0 : 0.0)
+                                                             ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:288:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "      \"results_csv\":   \"" << resultsHash   << "\",\n"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         R"(      "results_csv":   ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:289:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "      \"aggregate_csv\": \"" << aggregateHash << "\",\n"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         R"(      "aggregate_csv": ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:290:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "      \"cpu_csv\":       \"" << cpuHash       << "\",\n"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         R"(      "cpu_csv":       ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:291:10: warning: escaped string literal can be written as a raw string literal [modernize-raw-string-literal]
+      << "      \"ram_csv\":       \"" << ramHash       << "\"\n"
+         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+         R"(      "ram_csv":       ")"
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:298:52: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+TelemetryService::AggregateStats TelemetryService::computeAggregate(
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~                   ^
+auto
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:301:20: warning: variable name 's' is too short, expected at least 3 characters [readability-identifier-length]
+    AggregateStats s{};
+                   ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:304:22: warning: statement should be inside braces [readability-braces-around-statements]
+    if (recs.empty()) return s;
+                     ^
+                      {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:307:5: warning: multiple declarations in a single statement reduces readability [readability-isolate-declaration]
+    int64_t sumElapsed = 0, totalBytes = 0, totalSentBytes = 0, errorCount = 0;
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:315:30: warning: statement should be inside braces [readability-braces-around-statements]
+        if (!recs[i].success) ++errorCount;
+                             ^
+                              {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:321:12: warning: variable name 'n' is too short, expected at least 3 characters [readability-identifier-length]
+    size_t n  = elapsed.size();
+           ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:322:51: warning: narrowing conversion from 'size_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    s.average = static_cast<double>(sumElapsed) / n;
+                                                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:326:11: warning: narrowing conversion from 'long' to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        ? (elapsed[n/2-1] + elapsed[n/2]) / 2.0
+          ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:330:27: warning: parameter name 'p' is too short, expected at least 3 characters [readability-identifier-length]
+    auto pct = [&](double p) -> double {
+                          ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:331:34: warning: narrowing conversion from 'unsigned long' to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        double idx = p / 100.0 * (n - 1);
+                                 ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:332:9: warning: use auto when initializing with a cast to avoid duplicating the type name [modernize-use-auto]
+        size_t lo  = static_cast<size_t>(idx);
+        ^~~~~~
+        auto
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:332:16: warning: variable name 'lo' is too short, expected at least 3 characters [readability-identifier-length]
+        size_t lo  = static_cast<size_t>(idx);
+               ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:333:16: warning: variable name 'hi' is too short, expected at least 3 characters [readability-identifier-length]
+        size_t hi  = lo + 1;
+               ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:334:21: warning: statement should be inside braces [readability-braces-around-statements]
+        if (hi >= n) return static_cast<double>(elapsed[lo]);
+                    ^
+                     {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:335:16: warning: narrowing conversion from '__gnu_cxx::__alloc_traits<std::allocator<long>, long>::value_type' (aka 'long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        return elapsed[lo] * (1.0 - (idx - lo)) + elapsed[hi] * (idx - lo);
+               ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:335:44: warning: narrowing conversion from 'size_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        return elapsed[lo] * (1.0 - (idx - lo)) + elapsed[hi] * (idx - lo);
+                                           ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:335:51: warning: narrowing conversion from '__gnu_cxx::__alloc_traits<std::allocator<long>, long>::value_type' (aka 'long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        return elapsed[lo] * (1.0 - (idx - lo)) + elapsed[hi] * (idx - lo);
+                                                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:335:72: warning: narrowing conversion from 'size_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        return elapsed[lo] * (1.0 - (idx - lo)) + elapsed[hi] * (idx - lo);
+                                                                       ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:343:18: warning: variable name 'e' is too short, expected at least 3 characters [readability-identifier-length]
+    for (int64_t e : elapsed) {
+                 ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:344:16: warning: variable name 'd' is too short, expected at least 3 characters [readability-identifier-length]
+        double d = e - s.average;
+               ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:344:20: warning: narrowing conversion from 'int64_t' (aka 'long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        double d = e - s.average;
+                   ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:347:39: warning: narrowing conversion from 'size_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    s.stdDev   = std::sqrt(variance / n);
+                                      ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:348:52: warning: narrowing conversion from 'size_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    s.errorPct = static_cast<double>(errorCount) / n * 100.0;
+                                                   ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:354:38: warning: statement should be inside braces [readability-braces-around-statements]
+        if (recs[i].timeStamp < tMin)               tMin = recs[i].timeStamp;
+                                     ^
+                                      {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:355:56: warning: statement should be inside braces [readability-braces-around-statements]
+        if (recs[i].timeStamp + recs[i].elapsed > tMax) tMax = recs[i].timeStamp + recs[i].elapsed;
+                                                       ^
+                                                        {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:357:26: warning: narrowing conversion from 'long' to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    double durationSec = (tMax - tMin) / 1000.0;
+                         ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:359:26: warning: narrowing conversion from 'size_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.throughput   = n / durationSec;
+                         ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:360:27: warning: narrowing conversion from 'int64_t' (aka 'long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.receivedKBps = (totalBytes     / 1024.0) / durationSec;
+                          ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:361:27: warning: narrowing conversion from 'int64_t' (aka 'long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.sentKBps     = (totalSentBytes / 1024.0) / durationSec;
+                          ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:370:39: warning: variable name 'lk' is too short, expected at least 3 characters [readability-identifier-length]
+        { std::lock_guard<std::mutex> lk(hwMutex_); hwSamples_.push_back(sample); }
+                                      ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:375:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+HardwareSample TelemetryService::sampleHardware() {
+~~~~~~~~~~~~~~                   ^
+auto                                              -> HardwareSample
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:376:20: warning: variable name 's' is too short, expected at least 3 characters [readability-identifier-length]
+    HardwareSample s{};
+                   ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:379:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (nCores == 0) nCores = 1;
+                    ^
+                     {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:384:18: warning: variable name 't' is too short, expected at least 3 characters [readability-identifier-length]
+        CpuTimes t{};
+                 ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:385:23: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+        std::ifstream f("/proc/stat");
+                      ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:387:28: warning: variable name 'ss' is too short, expected at least 3 characters [readability-identifier-length]
+        std::istringstream ss(line); std::string tag;
+                           ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:391:14: warning: variable name 't1' is too short, expected at least 3 characters [readability-identifier-length]
+    CpuTimes t1 = readCpu();
+             ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:393:14: warning: variable name 't2' is too short, expected at least 3 characters [readability-identifier-length]
+    CpuTimes t2 = readCpu();
+             ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:394:5: warning: multiple declarations in a single statement reduces readability [readability-isolate-declaration]
+    uint64_t dUser = t2.user-t1.user, dNice = t2.nice-t1.nice;
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:395:5: warning: multiple declarations in a single statement reduces readability [readability-isolate-declaration]
+    uint64_t dSys  = t2.system-t1.system, dIrq = (t2.irq-t1.irq)+(t2.softirq-t1.softirq);
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:399:36: warning: narrowing conversion from 'unsigned long' to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.cpuUserPercent   = 100.0*(dUser+dNice)/dTot;
+                                   ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:399:50: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.cpuUserPercent   = 100.0*(dUser+dNice)/dTot;
+                                                 ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:400:36: warning: narrowing conversion from 'unsigned long' to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.cpuSystemPercent = 100.0*(dSys+dIrq)/dTot;
+                                   ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:400:48: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.cpuSystemPercent = 100.0*(dSys+dIrq)/dTot;
+                                               ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:401:36: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.cpuIdlePercent   = 100.0*dIdle/dTot;
+                                   ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:401:42: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+        s.cpuIdlePercent   = 100.0*dIdle/dTot;
+                                         ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:404:19: warning: variable name 'mf' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ifstream mf("/proc/meminfo");
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:405:5: warning: multiple declarations in a single statement reduces readability [readability-isolate-declaration]
+    std::string key, unit; uint64_t val;
+    ^~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:405:37: warning: variable 'val' is not initialized [cppcoreguidelines-init-variables]
+    std::string key, unit; uint64_t val;
+                                    ^
+                                        = 0
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:406:5: warning: multiple declarations in a single statement reduces readability [readability-isolate-declaration]
+    uint64_t memTotal=0,memFree=0,memAvail=0,swapTotal=0,swapFree=0;
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:408:35: warning: statement should be inside braces [readability-braces-around-statements]
+        if      (key=="MemTotal:")     memTotal  = val;
+                                  ^
+                                   {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:409:34: warning: statement should be inside braces [readability-braces-around-statements]
+        else if (key=="MemFree:")      memFree   = val;
+                                 ^
+                                  {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:410:39: warning: statement should be inside braces [readability-braces-around-statements]
+        else if (key=="MemAvailable:") memAvail  = val;
+                                      ^
+                                       {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:411:36: warning: statement should be inside braces [readability-braces-around-statements]
+        else if (key=="SwapTotal:")    swapTotal = val;
+                                   ^
+                                    {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:412:35: warning: statement should be inside braces [readability-braces-around-statements]
+        else if (key=="SwapFree:")     swapFree  = val;
+                                  ^
+                                   {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:418:43: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    s.ramUsedPercent = memTotal>0 ? 100.0*s.ramUsedMb/s.ramTotalMb : 0.0;
+                                          ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:418:55: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    s.ramUsedPercent = memTotal>0 ? 100.0*s.ramUsedMb/s.ramTotalMb : 0.0;
+                                                      ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:421:45: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    s.swapUsedPercent = swapTotal>0 ? 100.0*swapUsed/swapTotal : 0.0;
+                                            ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:421:54: warning: narrowing conversion from 'uint64_t' (aka 'unsigned long') to 'double' [bugprone-narrowing-conversions,cppcoreguidelines-narrowing-conversions]
+    s.swapUsedPercent = swapTotal>0 ? 100.0*swapUsed/swapTotal : 0.0;
+                                                     ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:451:31: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::string TelemetryService::formatTimestamp(
+~~~~~~~~~~~                   ^
+auto
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:452:50: warning: parameter name 'tp' is too short, expected at least 3 characters [readability-identifier-length]
+    const std::chrono::system_clock::time_point& tp)
+                                                 ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:454:17: warning: variable name 't' is too short, expected at least 3 characters [readability-identifier-length]
+    std::time_t t = std::chrono::system_clock::to_time_t(tp);
+                ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:455:13: warning: variable name 'tm' is too short, expected at least 3 characters [readability-identifier-length]
+    std::tm tm{};
+            ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:461:24: warning: variable name 'ss' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ostringstream ss;
+                       ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:466:31: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::string TelemetryService::isoNow() {
+~~~~~~~~~~~                   ^
+auto                                   -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:468:17: warning: variable name 't' is too short, expected at least 3 characters [readability-identifier-length]
+    std::time_t t = std::chrono::system_clock::to_time_t(now);
+                ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:469:13: warning: variable name 'tm' is too short, expected at least 3 characters [readability-identifier-length]
+    std::tm tm{};
+            ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:475:24: warning: variable name 'ss' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ostringstream ss;
+                       ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:480:31: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::string TelemetryService::zeroPad(int n, int width) {
+~~~~~~~~~~~                   ^
+auto                                                    -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:481:24: warning: variable name 'ss' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ostringstream ss;
+                       ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:486:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+int64_t TelemetryService::nowEpochMs() {
+~~~~~~~                   ^
+auto                                   -> int64_t
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:492:31: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+std::string TelemetryService::sha256Hex(const std::string& path) {
+~~~~~~~~~~~                   ^
+auto                                                             -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:493:19: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ifstream f(path, std::ios::binary);
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:494:22: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!f.is_open()) return "file-not-found";
+                     ^
+                      {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:496:5: warning: do not declare C-style arrays, use std::array<> instead [cppcoreguidelines-avoid-c-arrays,modernize-avoid-c-arrays]
+    char buf[4096];
+    ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:497:19: warning: do not implicitly decay an array into a pointer; consider using gsl::array_view or an explicit cast instead [cppcoreguidelines-pro-bounds-array-to-pointer-decay]
+    while (f.read(buf, sizeof(buf)) || f.gcount() > 0)
+                  ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:497:55: warning: statement should be inside braces [readability-braces-around-statements]
+    while (f.read(buf, sizeof(buf)) || f.gcount() > 0)
+                                                      ^
+                                                       {
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:499:42: warning: do not use array subscript when the index is not an integer constant expression [cppcoreguidelines-pro-bounds-constant-array-index]
+            hash ^= static_cast<uint8_t>(buf[i]);
+                                         ^
+/work/family-record-service/src/infrastructure/TelemetryService.cpp:502:24: warning: variable name 'ss' is too short, expected at least 3 characters [readability-identifier-length]
+    std::ostringstream ss;
+                       ^
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:50:7: warning: class 'TelemetryService' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class TelemetryService {
+      ^
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:66:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    const std::string& outputDir() const { return outputDir_; }
+    ~~~~~~~~~~~~~~~~~~ ^
+    auto                                 -> const std::string&
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:105:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static AggregateStats computeAggregate(
+           ~~~~~~~~~~~~~~ ^
+           auto
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:111:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static HardwareSample sampleHardware();
+           ~~~~~~~~~~~~~~ ^
+           auto                            -> HardwareSample
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:114:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string formatTimestamp(
+           ~~~~~~~~~~~ ^
+           auto
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:115:54: warning: parameter name 'tp' is too short, expected at least 3 characters [readability-identifier-length]
+        const std::chrono::system_clock::time_point& tp);
+                                                     ^
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:116:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string isoNow();
+           ~~~~~~~~~~~ ^
+           auto                 -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:117:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string zeroPad(int n, int width = 2);
+           ~~~~~~~~~~~ ^
+           auto                                      -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:118:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string sha256Hex(const std::string& path);
+           ~~~~~~~~~~~ ^
+           auto                                           -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:119:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static int64_t     nowEpochMs();
+           ~~~~~~~     ^
+           auto                     -> int64_t
+Suppressed 122070 warnings (122067 in non-user code, 3 with check filters).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.
+########## family-record-service/src/main.cpp ##########
+194329 warnings generated.
+/work/family-record-service/src/application/FichaFamiliarService.hpp:14:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              crear(const FichaFamiliarRequest& req);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                      -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:15:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              actualizar(const std::string& id, const FichaFamiliarRequest& req);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                                                  -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:15:70: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    FichaFamiliarResponse              actualizar(const std::string& id, const FichaFamiliarRequest& req);
+                                                                     ^
+/work/family-record-service/src/application/FichaFamiliarService.hpp:16:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    bool                               eliminar(const std::string& id);
+    ~~~~                               ^
+    auto                                                               -> bool
+/work/family-record-service/src/application/FichaFamiliarService.hpp:16:68: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    bool                               eliminar(const std::string& id);
+                                                                   ^
+/work/family-record-service/src/application/FichaFamiliarService.hpp:17:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              buscarPorId(const std::string& id);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                  -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:17:71: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    FichaFamiliarResponse              buscarPorId(const std::string& id);
+                                                                      ^
+/work/family-record-service/src/application/FichaFamiliarService.hpp:18:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliarResponse              buscarPorNumero(const std::string& numeroFicha);
+    ~~~~~~~~~~~~~~~~~~~~~              ^
+    auto                                                                               -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:19:40: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::vector<FichaFamiliarResponse> listarTodas();
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+    auto                                             -> std::vector<FichaFamiliarResponse>
+/work/family-record-service/src/application/FichaFamiliarService.hpp:25:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static FichaFamiliar         fromRequest(const FichaFamiliarRequest& req);
+           ~~~~~~~~~~~~~         ^
+           auto                                                               -> FichaFamiliar
+/work/family-record-service/src/application/FichaFamiliarService.hpp:26:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static FichaFamiliarResponse toResponse(const FichaFamiliar& f);
+           ~~~~~~~~~~~~~~~~~~~~~ ^
+           auto                                                     -> FichaFamiliarResponse
+/work/family-record-service/src/application/FichaFamiliarService.hpp:26:66: warning: parameter name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    static FichaFamiliarResponse toResponse(const FichaFamiliar& f);
+                                                                 ^
+/work/family-record-service/src/domain/FichaEventPublisher.hpp:7:7: warning: class 'FichaEventPublisher' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class FichaEventPublisher {
+      ^
+/work/family-record-service/src/domain/FichaFamiliar.hpp:16:33: warning: statement should be inside braces [readability-braces-around-statements]
+        if (numeroFicha.empty())   throw std::invalid_argument("numero_ficha es requerido");
+                                ^
+                                 {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:17:35: warning: statement should be inside braces [readability-braces-around-statements]
+        if (nombreFamilia.empty()) throw std::invalid_argument("nombre_familia es requerido");
+                                  ^
+                                   {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:18:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (jefeHogar.empty())     throw std::invalid_argument("jefe_hogar es requerido");
+                              ^
+                               {
+/work/family-record-service/src/domain/FichaFamiliar.hpp:19:31: warning: statement should be inside braces [readability-braces-around-statements]
+        if (direccion.empty())     throw std::invalid_argument("direccion es requerida");
+                              ^
+                               {
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:8:7: warning: class 'FichaFamiliarRepository' defines a default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class FichaFamiliarRepository {
+      ^
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:12:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::optional<FichaFamiliar> buscarPorId(const std::string& id)                  = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+            auto                                                            -> std::optional<FichaFamiliar>
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:12:73: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    virtual std::optional<FichaFamiliar> buscarPorId(const std::string& id)                  = 0;
+                                                                        ^
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:13:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::optional<FichaFamiliar> buscarPorNumero(const std::string& numeroFicha)     = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+            auto                                                                         -> std::optional<FichaFamiliar>
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:14:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual std::vector<FichaFamiliar>   listarTodas()                                       = 0;
+            ~~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+            auto                                       -> std::vector<FichaFamiliar>
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:15:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual FichaFamiliar                guardar(const FichaFamiliar& ficha)                 = 0;
+            ~~~~~~~~~~~~~                ^
+            auto                                                             -> FichaFamiliar
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:16:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual bool                         actualizar(const FichaFamiliar& ficha)              = 0;
+            ~~~~                         ^
+            auto                                                                -> bool
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:17:42: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    virtual bool                         eliminar(const std::string& id)                     = 0;
+            ~~~~                         ^
+            auto                                                         -> bool
+/work/family-record-service/src/domain/FichaFamiliarRepository.hpp:17:70: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    virtual bool                         eliminar(const std::string& id)                     = 0;
+                                                                     ^
+/work/family-record-service/src/infrastructure/ExceptionHandler.hpp:21:58: warning: the parameter 'handler' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+                                   std::function<void()> handler) {
+                                                         ^
+                                   const                &
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:18:25: warning: variable 'threadCounter_' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables]
+static std::atomic<int> threadCounter_{0};
+                        ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:20:20: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+inline std::string makeThreadName() {
+       ~~~~~~~~~~~ ^
+       auto                         -> std::string
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:30:27: warning: the parameter 'handler' is copied for each invocation but only used as a const reference; consider making it a const reference [performance-unnecessary-value-param]
+    std::function<void()> handler)
+                          ^
+    const                &
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:32:10: warning: variable name 't0' is too short, expected at least 3 characters [readability-identifier-length]
+    auto t0 = std::chrono::steady_clock::now();
+         ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:41:9: warning: implicit conversion 'TelemetryService *' -> bool [readability-implicit-bool-conversion]
+    if (telemetry) {
+        ^
+                  != nullptr
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:68:22: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+                auto j = parseBody(req);
+                     ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:69:38: warning: variable name 'fr' is too short, expected at least 3 characters [readability-identifier-length]
+                FichaFamiliarRequest fr;
+                                     ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:86:26: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+                    auto f = service->buscarPorNumero(req.get_param_value("numero_ficha"));
+                         ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:92:28: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+                for (auto& f : fichas) arr.push_back(FichaFamiliarMapper::responseToJson(f));
+                           ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:92:39: warning: statement should be inside braces [readability-braces-around-statements]
+                for (auto& f : fichas) arr.push_back(FichaFamiliarMapper::responseToJson(f));
+                                      ^
+                                       {
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:116:22: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+                auto j = parseBody(req);
+                     ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:117:38: warning: variable name 'fr' is too short, expected at least 3 characters [readability-identifier-length]
+                FichaFamiliarRequest fr;
+                                     ^
+/work/family-record-service/src/infrastructure/FichaFamiliarController.hpp:158:14: warning: implicit conversion 'TelemetryService *' -> bool [readability-implicit-bool-conversion]
+        if (!telemetry) { jsonOk(res, {{"telemetry","disabled"}}); return; }
+            ~^
+                       == nullptr
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:10:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline std::string jsonStr(const nlohmann::json& j, const std::string& key) {
+           ~~~~~~~~~~~ ^
+           auto                                                                 -> std::string
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:10:54: warning: parameter name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    inline std::string jsonStr(const nlohmann::json& j, const std::string& key) {
+                                                     ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:11:50: warning: statement should be inside braces [readability-braces-around-statements]
+        if (!j.contains(key) || j[key].is_null()) return "";
+                                                 ^
+                                                  {
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:16:26: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline FichaFamiliar fromJson(const nlohmann::json& j) {
+           ~~~~~~~~~~~~~ ^
+           auto                                            -> FichaFamiliar
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:16:57: warning: parameter name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+    inline FichaFamiliar fromJson(const nlohmann::json& j) {
+                                                        ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:17:23: warning: variable name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+        FichaFamiliar f;
+                      ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:29:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline nlohmann::json toJson(const FichaFamiliar& f) {
+           ~~~~~~~~~~~~~~ ^
+           auto                                          -> nlohmann::json
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:29:55: warning: parameter name 'f' is too short, expected at least 3 characters [readability-identifier-length]
+    inline nlohmann::json toJson(const FichaFamiliar& f) {
+                                                      ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:30:24: warning: variable name 'j' is too short, expected at least 3 characters [readability-identifier-length]
+        nlohmann::json j;
+                       ^
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:39:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    inline nlohmann::json responseToJson(const FichaFamiliarResponse& r) {
+           ~~~~~~~~~~~~~~ ^
+           auto                                                          -> nlohmann::json
+/work/family-record-service/src/infrastructure/FichaFamiliarMapper.hpp:39:71: warning: parameter name 'r' is too short, expected at least 3 characters [readability-identifier-length]
+    inline nlohmann::json responseToJson(const FichaFamiliarResponse& r) {
+                                                                      ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:10:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::optional<FichaFamiliar> buscarPorId(const std::string& id)              override;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+    auto                                                            -> std::optional<FichaFamiliar>
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:10:65: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    std::optional<FichaFamiliar> buscarPorId(const std::string& id)              override;
+                                                                ^
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:11:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::optional<FichaFamiliar> buscarPorNumero(const std::string& numeroFicha) override;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~ ^
+    auto                                                                         -> std::optional<FichaFamiliar>
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:12:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    std::vector<FichaFamiliar>   listarTodas()                                   override;
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~   ^
+    auto                                       -> std::vector<FichaFamiliar>
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:13:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    FichaFamiliar                guardar(const FichaFamiliar& ficha)             override;
+    ~~~~~~~~~~~~~                ^
+    auto                                                             -> FichaFamiliar
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:14:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    bool                         actualizar(const FichaFamiliar& ficha)          override;
+    ~~~~                         ^
+    auto                                                                -> bool
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:15:34: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    bool                         eliminar(const std::string& id)                 override;
+    ~~~~                         ^
+    auto                                                         -> bool
+/work/family-record-service/src/infrastructure/FichaFamiliarRepositoryImpl.hpp:15:62: warning: parameter name 'id' is too short, expected at least 3 characters [readability-identifier-length]
+    bool                         eliminar(const std::string& id)                 override;
+                                                             ^
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:16:8: warning: constructor does not initialize these fields: timeStamp, elapsed, responseCode, success, sentBytes, bytes, latency, connectTime [cppcoreguidelines-pro-type-member-init]
+struct RequestRecord {
+       ^
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:50:7: warning: class 'TelemetryService' defines a non-default destructor but does not define a copy constructor, a copy assignment operator, a move constructor or a move assignment operator [cppcoreguidelines-special-member-functions]
+class TelemetryService {
+      ^
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:66:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    const std::string& outputDir() const { return outputDir_; }
+    ~~~~~~~~~~~~~~~~~~ ^
+    auto                                 -> const std::string&
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:105:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static AggregateStats computeAggregate(
+           ~~~~~~~~~~~~~~ ^
+           auto
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:111:27: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static HardwareSample sampleHardware();
+           ~~~~~~~~~~~~~~ ^
+           auto                            -> HardwareSample
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:114:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string formatTimestamp(
+           ~~~~~~~~~~~ ^
+           auto
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:115:54: warning: parameter name 'tp' is too short, expected at least 3 characters [readability-identifier-length]
+        const std::chrono::system_clock::time_point& tp);
+                                                     ^
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:116:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string isoNow();
+           ~~~~~~~~~~~ ^
+           auto                 -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:117:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string zeroPad(int n, int width = 2);
+           ~~~~~~~~~~~ ^
+           auto                                      -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:118:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static std::string sha256Hex(const std::string& path);
+           ~~~~~~~~~~~ ^
+           auto                                           -> std::string
+/work/family-record-service/src/infrastructure/TelemetryService.hpp:119:24: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+    static int64_t     nowEpochMs();
+           ~~~~~~~     ^
+           auto                     -> int64_t
+/work/family-record-service/src/main.cpp:24:27: warning: variable 'g_shutdown' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables]
+static std::atomic<bool>  g_shutdown{false};
+                          ^
+/work/family-record-service/src/main.cpp:25:27: warning: variable 'g_telemetry' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables]
+static TelemetryService*  g_telemetry = nullptr;
+                          ^
+/work/family-record-service/src/main.cpp:25:27: warning: variable 'g_telemetry' provides global access to a non-const object; consider making the pointed-to data 'const' [cppcoreguidelines-avoid-non-const-global-variables]
+/work/family-record-service/src/main.cpp:26:27: warning: variable 'g_server' is non-const and globally accessible, consider making it const [cppcoreguidelines-avoid-non-const-global-variables]
+static httplib::Server*   g_server    = nullptr;
+                          ^
+/work/family-record-service/src/main.cpp:26:27: warning: variable 'g_server' provides global access to a non-const object; consider making the pointed-to data 'const' [cppcoreguidelines-avoid-non-const-global-variables]
+/work/family-record-service/src/main.cpp:31:9: warning: implicit conversion 'httplib::Server *' -> bool [readability-implicit-bool-conversion]
+    if (g_server)    g_server->stop();
+        ^
+                 != nullptr
+/work/family-record-service/src/main.cpp:31:18: warning: statement should be inside braces [readability-braces-around-statements]
+    if (g_server)    g_server->stop();
+                 ^
+                  {
+/work/family-record-service/src/main.cpp:32:9: warning: implicit conversion 'TelemetryService *' -> bool [readability-implicit-bool-conversion]
+    if (g_telemetry) g_telemetry->finalize();
+        ^
+                    != nullptr
+/work/family-record-service/src/main.cpp:32:21: warning: statement should be inside braces [readability-braces-around-statements]
+    if (g_telemetry) g_telemetry->finalize();
+                    ^
+                     {
+/work/family-record-service/src/main.cpp:35:20: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+static const char* env(const char* key, const char* def) {
+       ~~~~~~~~~~~ ^
+       auto                                              -> const char*
+/work/family-record-service/src/main.cpp:35:24: warning: 2 adjacent parameters of 'env' of similar type ('const char *') are easily swapped by mistake [bugprone-easily-swappable-parameters]
+static const char* env(const char* key, const char* def) {
+                       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/main.cpp:35:36: note: the first parameter in the range is 'key'
+static const char* env(const char* key, const char* def) {
+                                   ^~~
+/work/family-record-service/src/main.cpp:35:53: note: the last parameter in the range is 'def'
+static const char* env(const char* key, const char* def) {
+                                                    ^~~
+/work/family-record-service/src/main.cpp:36:17: warning: variable name 'v' is too short, expected at least 3 characters [readability-identifier-length]
+    const char* v = std::getenv(key);
+                ^
+/work/family-record-service/src/main.cpp:37:13: warning: implicit conversion 'const char *' -> bool [readability-implicit-bool-conversion]
+    return (v && v[0] != '\0') ? v : def;
+            ^
+            ( != nullptr)
+/work/family-record-service/src/main.cpp:37:18: warning: do not use pointer arithmetic [cppcoreguidelines-pro-bounds-pointer-arithmetic]
+    return (v && v[0] != '\0') ? v : def;
+                 ^
+/work/family-record-service/src/main.cpp:40:5: warning: use a trailing return type for this function [modernize-use-trailing-return-type]
+int main() {
+~~~ ^
+auto       -> int
+/work/family-record-service/src/main.cpp:43:36: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int         pgPort     = std::atoi(env("POSTGREST_PORT", "3000"));
+                                   ^
+/work/family-record-service/src/main.cpp:45:36: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int         rabbitPort = std::atoi(env("RABBIT_PORT",    "5672"));
+                                   ^
+/work/family-record-service/src/main.cpp:48:36: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int         port       = std::atoi(env("PORT",           "8084"));
+                                   ^
+/work/family-record-service/src/main.cpp:51:36: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int         runId      = std::atoi(env("TELEMETRY_RUN_ID",         "1"));
+                                   ^
+/work/family-record-service/src/main.cpp:55:36: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int         threads    = std::atoi(env("TELEMETRY_THREADS",        "200"));
+                                   ^
+/work/family-record-service/src/main.cpp:56:36: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int         totalReqs  = std::atoi(env("TELEMETRY_TOTAL_REQS",     "10000"));
+                                   ^
+/work/family-record-service/src/main.cpp:57:36: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int         hwInterval = std::atoi(env("TELEMETRY_HW_INTERVAL_MS", "1000"));
+                                   ^
+/work/family-record-service/src/main.cpp:99:5: warning: the value returned by this function should be used [cert-err33-c]
+    std::signal(SIGINT,  signalHandler);
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/main.cpp:99:5: note: cast the expression to void to silence this warning
+/work/family-record-service/src/main.cpp:100:5: warning: the value returned by this function should be used [cert-err33-c]
+    std::signal(SIGTERM, signalHandler);
+    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/main.cpp:100:5: note: cast the expression to void to silence this warning
+/work/family-record-service/src/main.cpp:107:26: warning: 'atoi' used to convert a string to an integer value, but function will not report conversion errors; consider using 'strtol' instead [cert-err34-c]
+    const int poolSize = std::atoi(env("HTTP_POOL_SIZE", "40"));
+                         ^
+/work/family-record-service/src/main.cpp:111:9: warning: returning a newly created resource of type 'httplib::ThreadPool *' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>' [cppcoreguidelines-owning-memory]
+        return new httplib::ThreadPool(poolSize);
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/main.cpp:111:9: warning: returning a newly created resource of type 'int' or 'gsl::owner<>' from a function whose return type is not 'gsl::owner<>' [cppcoreguidelines-owning-memory]
+        return new httplib::ThreadPool(poolSize);
+        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/work/family-record-service/src/main.cpp:122:28: warning: statement should be inside braces [readability-braces-around-statements]
+    if (!g_shutdown.load()) telemetry->finalize();
+                           ^
+                            {
+Suppressed 194329 warnings (194228 in non-user code, 98 NOLINT, 3 with check filters).
+Use -header-filter=.* to display errors from all non-system headers. Use -system-headers to display errors from system headers as well.

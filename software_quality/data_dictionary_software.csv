@@ -1,0 +1,26 @@
+variable_o_columna,archivo_fuente,tipo,definicion,unidad,rango_valido,fuente_instrumento
+S1,static_quality_summary.csv,numerico,Cantidad y densidad de code smells (hallazgos de mantenibilidad) detectados en el commit evaluado.,conteo y smells/KLOC,>=0,clang-tidy 14.0.0 + cppcheck 2.7
+S2,static_quality_summary.csv,numerico,Tiempo estimado de remediacion de los hallazgos estaticos (S1+S6). ESTIMACION PROPIA documentada (SonarQube no disponible para C++ en este entorno).,minutos y min/KLOC,>=0,Metodologia propia (ver evidence/static_analysis_findings_detail.csv)
+S3,complexity_report.csv,numerico,Complejidad ciclomatica por funcion (numero de caminos logicos independientes).,CCN (entero),>=1,lizard 1.23.0
+S4,software_quality_summary.csv,categorico,Complejidad cognitiva por funcion. Registrada como NA con justificacion (variable Complementaria sin herramienta gratuita disponible para C++).,NA,NA,No aplica (NA justificado)
+S5,duplication_report.csv,numerico,Porcentaje de lineas duplicadas respecto de las lineas analizadas.,%,0-100,PMD-CPD 7.7.0
+S6,static_quality_summary.csv,numerico,Cantidad y densidad de hallazgos estaticos clasificados como bugs/defectos potenciales.,conteo y bugs/KLOC,>=0,clang-tidy 14.0.0 + cppcheck 2.7
+S7,static_security_report.csv,numerico/categorico,Vulnerabilidades estaticas confirmadas y hotspots de seguridad revisados por separado.,conteo; severidad categorica,>=0,clang-tidy (CERT) + revision manual de codigo
+S8,dynamic_security_zap_report.csv,numerico,Alertas de seguridad dinamica por severidad y endpoint.,conteo,>=0,OWASP ZAP 2.17.0
+S9,coverage_report.csv,numerico,Porcentaje de lineas y ramas ejecutadas por las suites de prueba (unitaria + integracion) sobre un build instrumentado.,%,0-100,gcov 11.4.0 + lcov 1.14
+S10,functional_correctness_matrix.csv,numerico,Proporcion de casos funcionales aprobados sobre el total ejecutado.,%,0-100,Postman 2.1 + Newman (docker)
+S11,robustness_test_matrix.csv,numerico,Proporcion de pruebas negativas donde el servicio mantiene estabilidad y responde de forma controlada.,%,0-100,Postman/Newman
+S12,traceability_matrix.csv,categorico,"Grado de trazabilidad requisito-endpoint-prueba-evidencia por requisito: Completa, Parcial o Ausente.",categorico,{Completa;Parcial;Ausente},Matriz de trazabilidad (elaboracion propia)
+S13,api_response_quality_review.csv,numerico/categorico,"Grado de cumplimiento de criterios de contrato de API (codigo HTTP, esquema JSON, consistencia).",% criterios cumplidos,0-100,Postman/Newman + revision manual contra contrato
+S14,api_response_quality_review.csv;robustness_test_matrix.csv,numerico,"Proporcion de casos de error que producen respuesta estructurada, codigo coherente y sin exposicion sensible.",%,0-100,Postman/Newman + revision manual
+A1,architecture_quality_review.csv,categorico,Cumplimiento de criterios de arquitectura hexagonal (SI/NO/PARCIAL) por frontera (domain/application/infrastructure).,categorico,{SI;NO;PARCIAL},Revision manual de codigo
+A2,memory_safety_report.csv;c_cpp_boundary_review.csv,numerico/categorico,Hallazgos de sanitizers dinamicos (ASan/UBSan) y revision de la frontera C/C++ (rabbitmq-c).,conteo; severidad categorica,>=0,AddressSanitizer+UndefinedBehaviorSanitizer (g++ 11.4.0) + revision manual
+loc,source_code_inventory.csv,numerico,Lineas de codigo por archivo (conteo de wc -l; incluye comentarios y lineas en blanco).,lineas,>=0,wc -l (conteo directo)
+nloc,evidence/lizard/*.csv,numerico,Lineas de codigo efectivas segun lizard (excluye blancos/comentarios en su heuristica).,lineas,>=0,lizard 1.23.0
+complejidad_ciclomatica,complexity_report.csv,numerico,CCN por funcion segun lizard.,entero,>=1,lizard 1.23.0
+cobertura_lineas_pct,coverage_report.csv,numerico,Porcentaje de lineas ejecutadas al menos una vez durante la suite indicada.,%,0-100,gcov+lcov
+cobertura_ramas_pct,coverage_report.csv,numerico,Porcentaje de ramas condicionales ejecutadas.,%,0-100,gcov+lcov
+aprobado,functional_correctness_matrix.csv,booleano,Indica si el resultado obtenido coincide con el resultado esperado documentado.,{SI;NO},{SI;NO},Comparacion resultado_esperado vs resultado_obtenido
+severidad,static_security_report.csv;software_risk_matrix.csv,categorico,Nivel de severidad asignado tras revision (no siempre igual a la severidad cruda de la herramienta).,categorico,{BAJA;MEDIA;ALTA;CRITICA;INFORMATIVA},Juicio experto documentado + severidad de herramienta como insumo
+estado_gate,software_quality_gate.csv,categorico,Estado final del quality gate del microservicio evaluado.,categorico,{passed;passed_with_warnings;failed},Aplicacion de quality_gate_rules.json sobre software_quality_summary.csv
+commit_hash,software_meta.json,string,Identificador SHA-1 completo del commit git evaluado.,string (40 hex),^[0-9a-f]{40}$,git rev-parse HEAD

@@ -1,0 +1,153 @@
+newman: could not find "html" reporter
+  ensure that the reporter is installed in the same directory as newman
+  run `npm install newman-reporter-html`
+
+newman
+
+family-record-service — S10/S11/S13/S14
+
+→ 01 - GET /health -> 200 ok
+  GET http://family-record-cov:8084/health [200 OK, 152B, 74ms]
+  ✓  S10: status 200
+  ✓  S13: contiene status=ok
+
+→ 02 - POST /fichas valido -> 201, guarda id
+  POST http://family-record-cov:8084/fichas [201 Created, 312B, 52ms]
+  ✓  S10: status 201
+  ✓  S13: contiene id UUID
+  ✓  S13: numero_ficha eco correcto
+  ✓  S13: fecha_creacion presente
+
+→ 03 - POST /fichas idempotente (mismo numero_ficha) -> retorna original
+  POST http://family-record-cov:8084/fichas [201 Created, 312B, 51ms]
+  ✓  S10: idempotente retorna la ficha original (nombre_familia sin cambios)
+  ✓  S13-NOTA: status HTTP devuelto es 201 aunque no se creo un recurso nuevo (no conforme a semantica REST estricta; ver api_response_quality_review.csv)
+  ✓  S10: id identico al original
+
+→ 04 - POST /fichas numero_ficha vacio -> 400 (S11 invalido)
+  POST http://family-record-cov:8084/fichas [400 Bad Request, 149B, 52ms]
+  ✓  S11: status 400 controlado
+  ✓  S14: cuerpo tiene campo error, sin stack trace
+
+→ 05 - POST /fichas sin campos requeridos ({}) -> 400 (S11 invalido)
+  POST http://family-record-cov:8084/fichas [400 Bad Request, 149B, 48ms]
+  ✓  S11: status 400
+
+→ 06 - POST /fichas JSON malformado -> 400 (S11 invalido)
+  POST http://family-record-cov:8084/fichas [400 Bad Request, 290B, 49ms]
+  ✓  S11: status 400 (no 500/crash)
+
+→ 07 - POST /fichas cuerpo vacio -> 400 (S11 invalido)
+  POST http://family-record-cov:8084/fichas [400 Bad Request, 292B, 46ms]
+  ✓  S11: status 400
+
+→ 08 - POST /fichas tipo incorrecto (numero_ficha numerico) -> 400 (S11 invalido)
+  POST http://family-record-cov:8084/fichas [400 Bad Request, 190B, 47ms]
+  ✓  S11: status 400 (type_error controlado, no 500)
+
+→ 09 - POST /fichas payload con caracteres especiales/unicode -> 201 (S11 valido-limite)
+  POST http://family-record-cov:8084/fichas [201 Created, 337B, 91ms]
+  ✓  S11: acepta UTF-8 sin corromper -> 201
+  ✓  S13: preserva acentos/enye
+
+→ 10 - GET /fichas -> 200 lista (S10)
+  GET http://family-record-cov:8084/fichas [200 OK, 33.01kB, 28ms]
+  ✓  S10: status 200
+  ✓  S13: respuesta es array JSON
+
+→ 11 - GET /fichas?numero_ficha=existente -> 200 (S10)
+  GET http://family-record-cov:8084/fichas?numero_ficha=QA-F-001 [200 OK, 307B, 51ms]
+  ✓  S10: status 200
+  ✓  S13: numero_ficha coincide
+
+→ 12 - GET /fichas?numero_ficha=inexistente -> 404 (S11/S14)
+  GET http://family-record-cov:8084/fichas?numero_ficha=NO-EXISTE-QA [404 Not Found, 176B, 51ms]
+  ✓  S14: 404 controlado
+  ✓  S14: cuerpo con campo error
+
+→ 13 - GET /fichas/:id existente -> 200 (S10)
+  GET http://family-record-cov:8084/fichas/e9050ef9-6909-4591-ba73-49ef4731ad63 [200 OK, 307B, 51ms]
+  ✓  S10: status 200
+  ✓  S13: id coincide
+
+→ 14 - GET /fichas/:id con UUID valido pero inexistente -> 404 (S11/S14)
+  GET http://family-record-cov:8084/fichas/00000000-0000-0000-0000-000000000000 [404 Not Found, 188B, 53ms]
+  ✓  S14: 404 controlado
+
+→ 15 - GET /fichas/:id con formato invalido -> 404 httplib generico (S13 hallazgo)
+  GET http://family-record-cov:8084/fichas/id-con-espacios y símbolos!@# [404 Not Found, 77B, 10ms]
+  ✓  S11: no crashea, responde 404
+  ✓  S13-HALLAZGO: el 404 de ruta no reconocida NO usa el formato {error:...} de la app (ver api_response_quality_review.csv)
+
+→ 16 - PATCH /fichas/:id parcial -> 200 (S10)
+  PATCH http://family-record-cov:8084/fichas/e9050ef9-6909-4591-ba73-49ef4731ad63 [200 OK, 319B, 93ms]
+  ✓  S10: status 200
+  ✓  S10: nombre_familia actualizado
+  ✓  S10: numero_ficha no cambia
+
+→ 17 - PATCH /fichas/:id inexistente -> 404 (S11/S14)
+  PATCH http://family-record-cov:8084/fichas/00000000-0000-0000-0000-000000000000 [404 Not Found, 188B, 49ms]
+  ✓  S14: 404 controlado
+
+→ 18 - PATCH /fichas/:id JSON malformado -> 400 (S11)
+  PATCH http://family-record-cov:8084/fichas/e9050ef9-6909-4591-ba73-49ef4731ad63 [400 Bad Request, 289B, 46ms]
+  ✓  S11: status 400
+
+→ 23 - SEC: GET /fichas?numero_ficha= con inyeccion de parametro PostgREST (S7 hotspot PostgRestClient.hpp)
+  GET http://family-record-cov:8084/fichas?numero_ficha=NOEXISTE%26limit=1000%26select=%2A [404 Not Found, 192B, 50ms]
+  ✓  S7: no debe devolver 500 (crash) ante el intento de inyeccion
+  ┌
+  │ 'numero_ficha injection -> status:', 404, 'body:', '{"
+  │ error":"Ficha familiar no encontrada con número: NOEXI
+  │ STE&limit=1000&select=*"}'
+  └
+  ✓  S7-EVIDENCIA: documentar codigo de respuesta obtenido para veredicto en static_security_report.csv
+
+→ 24 - SEC: POST /fichas con numero_ficha conteniendo '&' crudo (S7 hotspot, idempotencia via buscarPorNumero)
+  POST http://family-record-cov:8084/fichas [201 Created, 299B, 55ms]
+  ✓  S7: respuesta controlada (400/201), no 500
+  ┌
+  │ 'numero_ficha con & crudo -> status:', 201, 'body:', '
+  │ {"direccion":"Z","fecha_creacion":"2026-07-24T02:50:37
+  │ .534394+00:00","id":"12daf1ff-3d50-4ce8-b2de-634358159
+  │ c13","jefe_hogar":"Y","nombre_familia":"X","numero_fic
+  │ ha":"QA-INJ-001&limit=1000"}'
+  └
+  ✓  S7-EVIDENCIA: documentar comportamiento para veredicto en static_security_report.csv
+
+→ 19 - GET /telemetry/status -> 200 (S10)
+  GET http://family-record-cov:8084/telemetry/status [200 OK, 152B, 47ms]
+  ✓  S10: status 200
+
+→ 20 - DELETE /fichas/:id existente -> 200 (S10)
+  DELETE http://family-record-cov:8084/fichas/e9050ef9-6909-4591-ba73-49ef4731ad63 [200 OK, 141B, 54ms]
+  ✓  S10: status 200
+  ✓  S13: mensaje de confirmacion
+
+→ 21 - DELETE /fichas/:id ya eliminado (repetir) -> 404 (S11/S14, idempotencia de borrado)
+  DELETE http://family-record-cov:8084/fichas/e9050ef9-6909-4591-ba73-49ef4731ad63 [404 Not Found, 188B, 49ms]
+  ✓  S14: 404 controlado (no 200 falso positivo)
+
+→ 22 - DELETE /fichas/:id inexistente (UUID nunca creado) -> 404 (S11/S14)
+  DELETE http://family-record-cov:8084/fichas/ffffffff-ffff-ffff-ffff-ffffffffffff [404 Not Found, 188B, 55ms]
+  ✓  S14: 404 controlado
+
+┌─────────────────────────┬───────────────────┬──────────────────┐
+│                         │          executed │           failed │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              iterations │                 1 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│                requests │                24 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│            test-scripts │                24 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│      prerequest-scripts │                 0 │                0 │
+├─────────────────────────┼───────────────────┼──────────────────┤
+│              assertions │                42 │                0 │
+├─────────────────────────┴───────────────────┴──────────────────┤
+│ total run duration: 1813ms                                     │
+├────────────────────────────────────────────────────────────────┤
+│ total data received: 35.63kB (approx)                          │
+├────────────────────────────────────────────────────────────────┤
+│ average response time: 52ms [min: 10ms, max: 93ms, s.d.: 16ms] │
+└────────────────────────────────────────────────────────────────┘

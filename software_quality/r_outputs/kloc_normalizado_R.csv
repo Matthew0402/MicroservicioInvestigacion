@@ -1,0 +1,5 @@
+"metrica","valor_absoluto","loc_base","valor_normalizado_kloc"
+"code_smells_per_kloc",291,1336,217.81
+"bugs_per_kloc",19,1336,14.22
+"debt_minutes_per_kloc",1905,1336,1425.9
+"duplicated_lines_percent",16,1604,1

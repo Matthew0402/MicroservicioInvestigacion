@@ -1,0 +1,13 @@
+Found a 8 line (59 tokens) duplication in the following files: 
+Starting at line 165 of /work/family-record-service/src/infrastructure/TelemetryService.cpp
+Starting at line 187 of /work/family-record-service/src/infrastructure/TelemetryService.cpp
+
+         "cpu_system_percent,cpu_idle_percent,cpu_cores_used\n";
+
+    std::vector<HardwareSample> snap;
+    { std::lock_guard<std::mutex> lk(hwMutex_); snap = hwSamples_; }
+
+    for (const auto& s : snap) {
+        f << std::fixed << std::setprecision(1)
+          << s.timestamp       << ',' << s.cpuTotalPercent  << ','
+

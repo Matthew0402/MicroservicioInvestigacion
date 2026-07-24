@@ -1,0 +1,157 @@
+=== lizard version ===
+1.23.0
+=== lizard src (produccion) ===
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+       4      1     42      2       4 FichaFamiliarService::FichaFamiliarService@5-8@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+      10      2     80      1      13 FichaFamiliarService::crear@11-23@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+      13      5    133      2      17 FichaFamiliarService::actualizar@26-42@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+       8      3     70      1       9 FichaFamiliarService::eliminar@45-53@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+       6      2     50      1       6 FichaFamiliarService::buscarPorId@56-61@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+       6      2     50      1       6 FichaFamiliarService::buscarPorNumero@63-68@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+       7      2     56      0       7 FichaFamiliarService::listarTodas@70-76@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+       8      1     49      1       8 FichaFamiliarService::fromRequest@79-86@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+       3      1     38      1       3 FichaFamiliarService::toResponse@88-90@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+       6      5     70      0       6 FichaFamiliar::validate@15-20@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\domain\FichaFamiliar.hpp
+       1      1     18      1       1 NotFoundException::NotFoundException@20-20@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\domain\NotFoundException.hpp
+      18      7    162      2      18 withExceptionHandling@20-37@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\ExceptionHandler.hpp
+       3      1     16      0       3 FichaFamiliarController::makeThreadName@20-22@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarController.hpp
+      28      3    243      4      31 FichaFamiliarController::withTelemetry@26-56@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarController.hpp
+      86      5    745      3     104 FichaFamiliarController::setup@58-161@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarController.hpp
+       4      3     55      2       4 FichaFamiliarMapper::jsonStr@10-13@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarMapper.hpp
+      10      1     83      1      10 FichaFamiliarMapper::fromJson@16-25@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarMapper.hpp
+       8      1     53      1       8 FichaFamiliarMapper::toJson@29-36@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarMapper.hpp
+      10      1     60      1      10 FichaFamiliarMapper::responseToJson@39-48@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarMapper.hpp
+       3      1     24      1       3 FichaFamiliarRepositoryImpl::FichaFamiliarRepositoryImpl@4-6@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+       6      2     48      1       7 FichaFamiliarRepositoryImpl::buscarPorId@9-15@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+       6      2     48      1       6 FichaFamiliarRepositoryImpl::buscarPorNumero@18-23@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+       7      2     59      0       7 FichaFamiliarRepositoryImpl::listarTodas@26-32@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+       6      2     52      1       6 FichaFamiliarRepositoryImpl::guardar@35-40@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+       6      1     32      1       6 FichaFamiliarRepositoryImpl::actualizar@43-48@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+       3      1     25      1       3 FichaFamiliarRepositoryImpl::eliminar@51-53@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+       4      1     33      1       5 RabbitFichaPublisher::RabbitFichaPublisher@5-9@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\RabbitFichaPublisher.cpp
+      13      1     96      2      15 RabbitFichaPublisher::publicar@14-28@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\RabbitFichaPublisher.cpp
+      10      1     99      6      10 TelemetryService::TelemetryService@30-39@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       3      3     27      0       3 TelemetryService::~TelemetryService@41-43@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       4      1     23      0       4 TelemetryService::markStart@46-49@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       3      1     19      0       3 TelemetryService::markEnd@51-53@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       4      1     34      1       4 TelemetryService::recordRequest@57-60@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       5      1     42      1       5 TelemetryService::startHardwareMonitor@62-66@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      14      4     96      0      21 TelemetryService::finalize@68-88@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      24      4    218      0      28 TelemetryService::writeResultsCsv@91-118@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      30      7    373      0      36 TelemetryService::writeAggregateCsv@121-156@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      17      3    185      0      20 TelemetryService::writeCpuCsv@159-178@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      17      3    201      0      20 TelemetryService::writeRamCsv@181-200@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      83      8    561      0      93 TelemetryService::writeRunMetaJson@203-295@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      55     11    601      2      67 TelemetryService::computeAggregate@298-364@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       7      2     64      1       7 TelemetryService::monitorLoop@367-373@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      68     17    919      0      74 TelemetryService::sampleHardware@375-448@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      11      2     83      1      14 TelemetryService::formatTimestamp@451-464@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      10      2     86      0      13 TelemetryService::isoNow@466-478@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       5      1     45      2       5 TelemetryService::zeroPad@480-484@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       4      1     40      0       4 TelemetryService::nowEpochMs@486-489@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+      14      5    150      1      14 TelemetryService::sha256Hex@492-505@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+       1      1      9      0       1 TelemetryService::outputDir@66-66@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.hpp
+       6      3     47      1       6 signalHandler@28-33@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\main.cpp
+       4      3     42      2       4 env@35-38@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\main.cpp
+      62      5    619      0      87 main@40-126@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\main.cpp
+19 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+      7       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarRequest.hpp
+      9       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarResponse.hpp
+     68       7.2     2.1       63.1         9     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.cpp
+     22       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\application\FichaFamiliarService.hpp
+      7       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\domain\FichaEventPublisher.hpp
+     16       6.0     5.0       70.0         1     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\domain\FichaFamiliar.hpp
+     14       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\domain\FichaFamiliarRepository.hpp
+      6       1.0     1.0       18.0         1     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\domain\NotFoundException.hpp
+     24      18.0     7.0      162.0         1     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\ExceptionHandler.hpp
+    129      39.0     3.0      334.7         3     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarController.hpp
+     37       8.0     1.5       62.8         4     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarMapper.hpp
+     39       5.3     1.6       41.1         7     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.cpp
+     15       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\FichaFamiliarRepositoryImpl.hpp
+      4       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\RabbitConfig.hpp
+     20       8.5     1.0       64.5         2     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\RabbitFichaPublisher.cpp
+     10       0.0     0.0        0.0         0     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\RabbitFichaPublisher.hpp
+    403      19.4     3.9      193.3        20     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+     88       1.0     1.0        9.0         1     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.hpp
+     91      24.0     3.7      236.0         3     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\main.cpp
+
+===========================================================================================================
+!!!! Warnings (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100) !!!!
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      68     17    919      0      74 TelemetryService::sampleHardware@375-448@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/src\infrastructure\TelemetryService.cpp
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+      1009      14.5     2.9      136.0       52            1      0.02    0.09
+=== lizard tests ===
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+       5      2     42      1       5 FakeFichaFamiliarRepository::buscarPorId@19-23@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+       6      3     42      1       6 FakeFichaFamiliarRepository::buscarPorNumero@25-30@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+       5      2     36      0       5 FakeFichaFamiliarRepository::listarTodas@32-36@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+      11      2     69      1      11 FakeFichaFamiliarRepository::guardar@38-48@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+       4      2     26      1       4 FakeFichaFamiliarRepository::actualizar@50-53@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+       5      2     29      1       5 FakeFichaFamiliarRepository::eliminar@55-59@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+       3      1     28      2       3 FakeFichaEventPublisher::publicar@66-68@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+     118      6   1063      0     162 main@19-180@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\test_ficha_familiar_service.cpp
+       4      1     14      0       4 tests::failureCount@10-13@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\test_harness.hpp
+       8      2     74      4       8 tests::check@15-22@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\test_harness.hpp
+       8      2     40      0       8 tests::finish@24-31@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\test_harness.hpp
+3 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+     56       5.6     2.0       38.9         7     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\fakes.hpp
+    122     118.0     6.0     1063.0         1     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\test_ficha_familiar_service.cpp
+     24       6.7     1.7       42.7         3     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/family-record-service/tests\test_harness.hpp
+
+===============================================================================================================
+No thresholds exceeded (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100)
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+       202      16.1     2.3      133.0       11            0      0.00    0.00
+=== lizard shared/include ===
+================================================
+  NLOC    CCN   token  PARAM  length  location  
+------------------------------------------------
+      16      4    150      4      20 AmqpConnection::AmqpConnection@16-35@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+       5      1     26      0       5 AmqpConnection::~AmqpConnection@37-41@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+      10      1     60      2      10 AmqpConnection::declareExchange@44-53@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+       9      1     42      1       9 AmqpConnection::declareQueue@56-64@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+      11      1     66      3      11 AmqpConnection::bindQueue@67-77@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+      20      2    138      3      23 AmqpConnection::publish@99-121@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+      25      3    171      2      27 AmqpConnection::consume@125-151@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+       4      1     36      2       4 jsonOk@8-11@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\HttpHelpers.hpp
+       4      1     36      2       4 jsonCreated@13-16@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\HttpHelpers.hpp
+       5      1     52      3       5 jsonError@18-22@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\HttpHelpers.hpp
+       3      1     23      1       3 parseBody@26-28@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\HttpHelpers.hpp
+       2      1     24      2       2 PostgRestClient::PostgRestClient@19-20@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+       7      4     99      2       7 PostgRestClient::getAll@23-29@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+       9      5    109      2       9 PostgRestClient::getOne@32-40@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+      14      7    160      2      14 PostgRestClient::insert@43-56@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+       7      3     96      3       7 PostgRestClient::update@59-65@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+       5      3     65      2       5 PostgRestClient::remove@68-72@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+       6      1     20      0       6 PostgRestClient::baseHeaders@78-83@C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+3 file analyzed.
+==============================================================
+NLOC    Avg.NLOC  AvgCCN  Avg.token  function_cnt    file
+--------------------------------------------------------------
+    108      13.7     1.9       93.3         7     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\AmqpConnection.hpp
+     19       4.0     1.0       36.8         4     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\HttpHelpers.hpp
+     60       7.1     3.4       81.9         7     C:/Users/deyvi/OneDrive/Documentos/MicroservicioInvestigacion/microservicios/secuencial/shared/include\PostgRestClient.hpp
+
+===============================================================================================================
+No thresholds exceeded (cyclomatic_complexity > 15 or length > 1000 or nloc > 1000000 or parameter_count > 100)
+==========================================================================================
+Total nloc   Avg.NLOC  AvgCCN  Avg.token   Fun Cnt  Warning cnt   Fun Rt   nloc Rt
+------------------------------------------------------------------------------------------
+       187       9.0     2.3       76.3       18            0      0.00    0.00

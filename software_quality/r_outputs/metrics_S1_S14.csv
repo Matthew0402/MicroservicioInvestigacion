@@ -1,0 +1,15 @@
+"variable","metrica","valor"
+"S1","code_smells_per_kloc",217.81
+"S2","debt_minutes_per_kloc",1425.9
+"S3","complexity_avg",2.88
+"S3","complexity_max",17
+"S5","duplicated_lines_percent",1
+"S6","bugs_per_kloc",14.22
+"S7","vulnerabilidades_altas_criticas",0
+"S8","alertas_zap_altas_medias",0
+"S9","cobertura_lineas_pct",96.8
+"S9","cobertura_ramas_pct",50.6
+"S10","tasa_aprobacion_pct",100
+"S11","robustez_pct",100
+"S12","trazabilidad_completa_pct",80
+"S13","conformidad_api_pct",77.8

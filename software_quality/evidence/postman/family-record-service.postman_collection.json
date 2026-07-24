@@ -1,0 +1,257 @@
+{
+  "info": {
+    "name": "family-record-service — S10/S11/S13/S14",
+    "_postman_id": "f7b1a1a0-0000-4000-8000-000000000001",
+    "description": "Coleccion funcional para family-record-service (commit 09a7f54033f4f71ae8dc7a70707d8f8a93226893). Cubre casos validos (S10), entradas invalidas (S11), conformidad de contrato (S13) y manejo de errores (S14). Ejecutar con newman contra el stack levantado en Fase 4 (docker-compose subset: postgres+rabbitmq+postgrest+family-record-service, puerto host 8085).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8085" },
+    { "key": "numeroFicha1", "value": "QA-F-001" },
+    { "key": "numeroFicha2", "value": "QA-F-002" },
+    { "key": "fichaId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "01 - GET /health -> 200 ok",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 200', () => pm.response.to.have.status(200));",
+        "pm.test('S13: contiene status=ok', () => { const j = pm.response.json(); pm.expect(j.status).to.eql('ok'); pm.expect(j.service).to.eql('family-record-service'); });"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/health" }
+    },
+    {
+      "name": "02 - POST /fichas valido -> 201, guarda id",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 201', () => pm.response.to.have.status(201));",
+        "const j = pm.response.json();",
+        "pm.test('S13: contiene id UUID', () => pm.expect(j.id).to.match(/^[0-9a-fA-F-]{36}$/));",
+        "pm.test('S13: numero_ficha eco correcto', () => pm.expect(j.numero_ficha).to.eql(pm.variables.get('numeroFicha1')));",
+        "pm.test('S13: fecha_creacion presente', () => pm.expect(j.fecha_creacion).to.not.be.empty);",
+        "pm.collectionVariables.set('fichaId', j.id);"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"numero_ficha\":\"{{numeroFicha1}}\",\"nombre_familia\":\"Familia QA\",\"jefe_hogar\":\"Jefe QA\",\"direccion\":\"Calle QA 123\"}" }
+      }
+    },
+    {
+      "name": "03 - POST /fichas idempotente (mismo numero_ficha) -> retorna original",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "const j = pm.response.json();",
+        "pm.test('S10: idempotente retorna la ficha original (nombre_familia sin cambios)', () => pm.expect(j.nombre_familia).to.eql('Familia QA'));",
+        "pm.test('S13-NOTA: status HTTP devuelto es 201 aunque no se creo un recurso nuevo (no conforme a semantica REST estricta; ver api_response_quality_review.csv)', () => pm.expect(pm.response.code).to.eql(201));",
+        "pm.test('S10: id identico al original', () => pm.expect(j.id).to.eql(pm.collectionVariables.get('fichaId')));"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"numero_ficha\":\"{{numeroFicha1}}\",\"nombre_familia\":\"Familia IGNORADA\",\"jefe_hogar\":\"Otro\",\"direccion\":\"Otra dir\"}" }
+      }
+    },
+    {
+      "name": "04 - POST /fichas numero_ficha vacio -> 400 (S11 invalido)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: status 400 controlado', () => pm.response.to.have.status(400));",
+        "pm.test('S14: cuerpo tiene campo error, sin stack trace', () => { const j = pm.response.json(); pm.expect(j.error).to.exist; pm.expect(j.error).to.not.include('at ');});"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"numero_ficha\":\"\",\"nombre_familia\":\"X\",\"jefe_hogar\":\"Y\",\"direccion\":\"Z\"}" }
+      }
+    },
+    {
+      "name": "05 - POST /fichas sin campos requeridos ({}) -> 400 (S11 invalido)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: status 400', () => pm.response.to.have.status(400));"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{}" }
+      }
+    },
+    {
+      "name": "06 - POST /fichas JSON malformado -> 400 (S11 invalido)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: status 400 (no 500/crash)', () => pm.response.to.have.status(400));"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{numero_ficha: 'sin comillas', }" }
+      }
+    },
+    {
+      "name": "07 - POST /fichas cuerpo vacio -> 400 (S11 invalido)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: status 400', () => pm.response.to.have.status(400));"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "" }
+      }
+    },
+    {
+      "name": "08 - POST /fichas tipo incorrecto (numero_ficha numerico) -> 400 (S11 invalido)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: status 400 (type_error controlado, no 500)', () => pm.response.to.have.status(400));"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"numero_ficha\":12345,\"nombre_familia\":\"X\",\"jefe_hogar\":\"Y\",\"direccion\":\"Z\"}" }
+      }
+    },
+    {
+      "name": "09 - POST /fichas payload con caracteres especiales/unicode -> 201 (S11 valido-limite)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: acepta UTF-8 sin corromper -> 201', () => pm.response.to.have.status(201));",
+        "const j = pm.response.json();",
+        "pm.test('S13: preserva acentos/enye', () => pm.expect(j.nombre_familia).to.include('Muñoz'));"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"numero_ficha\":\"{{numeroFicha2}}\",\"nombre_familia\":\"Familia Muñoz Ñañez\",\"jefe_hogar\":\"José Ñ.\",\"direccion\":\"Calle 100% segura #5-30\"}" }
+      }
+    },
+    {
+      "name": "10 - GET /fichas -> 200 lista (S10)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 200', () => pm.response.to.have.status(200));",
+        "pm.test('S13: respuesta es array JSON', () => pm.expect(pm.response.json()).to.be.an('array'));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/fichas" }
+    },
+    {
+      "name": "11 - GET /fichas?numero_ficha=existente -> 200 (S10)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 200', () => pm.response.to.have.status(200));",
+        "pm.test('S13: numero_ficha coincide', () => pm.expect(pm.response.json().numero_ficha).to.eql(pm.variables.get('numeroFicha1')));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/fichas?numero_ficha={{numeroFicha1}}" }
+    },
+    {
+      "name": "12 - GET /fichas?numero_ficha=inexistente -> 404 (S11/S14)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S14: 404 controlado', () => pm.response.to.have.status(404));",
+        "pm.test('S14: cuerpo con campo error', () => pm.expect(pm.response.json().error).to.exist);"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/fichas?numero_ficha=NO-EXISTE-QA" }
+    },
+    {
+      "name": "13 - GET /fichas/:id existente -> 200 (S10)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 200', () => pm.response.to.have.status(200));",
+        "pm.test('S13: id coincide', () => pm.expect(pm.response.json().id).to.eql(pm.collectionVariables.get('fichaId')));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/fichas/{{fichaId}}" }
+    },
+    {
+      "name": "14 - GET /fichas/:id con UUID valido pero inexistente -> 404 (S11/S14)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S14: 404 controlado', () => pm.response.to.have.status(404));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/fichas/00000000-0000-0000-0000-000000000000" }
+    },
+    {
+      "name": "15 - GET /fichas/:id con formato invalido -> 404 httplib generico (S13 hallazgo)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: no crashea, responde 404', () => pm.response.to.have.status(404));",
+        "pm.test('S13-HALLAZGO: el 404 de ruta no reconocida NO usa el formato {error:...} de la app (ver api_response_quality_review.csv)', () => { let isAppFormat = true; try { const j = pm.response.json(); isAppFormat = !!j.error; } catch(e) { isAppFormat = false; } pm.expect(isAppFormat).to.eql(false); });"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/fichas/id-con-espacios y símbolos!@#" }
+    },
+    {
+      "name": "16 - PATCH /fichas/:id parcial -> 200 (S10)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 200', () => pm.response.to.have.status(200));",
+        "const j = pm.response.json();",
+        "pm.test('S10: nombre_familia actualizado', () => pm.expect(j.nombre_familia).to.eql('Familia QA Actualizada'));",
+        "pm.test('S10: numero_ficha no cambia', () => pm.expect(j.numero_ficha).to.eql(pm.variables.get('numeroFicha1')));"
+      ]}}],
+      "request": {
+        "method": "PATCH", "url": "{{baseUrl}}/fichas/{{fichaId}}",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"nombre_familia\":\"Familia QA Actualizada\"}" }
+      }
+    },
+    {
+      "name": "17 - PATCH /fichas/:id inexistente -> 404 (S11/S14)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S14: 404 controlado', () => pm.response.to.have.status(404));"
+      ]}}],
+      "request": {
+        "method": "PATCH", "url": "{{baseUrl}}/fichas/00000000-0000-0000-0000-000000000000",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"nombre_familia\":\"X\"}" }
+      }
+    },
+    {
+      "name": "18 - PATCH /fichas/:id JSON malformado -> 400 (S11)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S11: status 400', () => pm.response.to.have.status(400));"
+      ]}}],
+      "request": {
+        "method": "PATCH", "url": "{{baseUrl}}/fichas/{{fichaId}}",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{no-json" }
+      }
+    },
+    {
+      "name": "23 - SEC: GET /fichas?numero_ficha= con inyeccion de parametro PostgREST (S7 hotspot PostgRestClient.hpp)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "// Verifica el hallazgo de revision manual: numero_ficha se concatena sin codificar en el filtro PostgREST (shared/include/PostgRestClient.hpp getOne()).",
+        "// Se intenta inyectar '&limit=1000' para ver si altera el comportamiento esperado (normalmente 404 por no-existencia con eq. exacto).",
+        "pm.test('S7: no debe devolver 500 (crash) ante el intento de inyeccion', () => pm.expect(pm.response.code).to.not.eql(500));",
+        "pm.test('S7-EVIDENCIA: documentar codigo de respuesta obtenido para veredicto en static_security_report.csv', () => { console.log('numero_ficha injection -> status:', pm.response.code, 'body:', pm.response.text()); pm.expect(true).to.eql(true); });"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/fichas?numero_ficha=NOEXISTE%26limit=1000%26select=%2A" }
+    },
+    {
+      "name": "24 - SEC: POST /fichas con numero_ficha conteniendo '&' crudo (S7 hotspot, idempotencia via buscarPorNumero)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S7: respuesta controlada (400/201), no 500', () => pm.expect(pm.response.code).to.be.oneOf([201,400]));",
+        "pm.test('S7-EVIDENCIA: documentar comportamiento para veredicto en static_security_report.csv', () => { console.log('numero_ficha con & crudo -> status:', pm.response.code, 'body:', pm.response.text()); pm.expect(true).to.eql(true); });"
+      ]}}],
+      "request": {
+        "method": "POST", "url": "{{baseUrl}}/fichas",
+        "header": [{"key":"Content-Type","value":"application/json"}],
+        "body": { "mode": "raw", "raw": "{\"numero_ficha\":\"QA-INJ-001&limit=1000\",\"nombre_familia\":\"X\",\"jefe_hogar\":\"Y\",\"direccion\":\"Z\"}" }
+      }
+    },
+    {
+      "name": "19 - GET /telemetry/status -> 200 (S10)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 200', () => pm.response.to.have.status(200));"
+      ]}}],
+      "request": { "method": "GET", "url": "{{baseUrl}}/telemetry/status" }
+    },
+    {
+      "name": "20 - DELETE /fichas/:id existente -> 200 (S10)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S10: status 200', () => pm.response.to.have.status(200));",
+        "pm.test('S13: mensaje de confirmacion', () => pm.expect(pm.response.json().mensaje).to.exist);"
+      ]}}],
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/fichas/{{fichaId}}" }
+    },
+    {
+      "name": "21 - DELETE /fichas/:id ya eliminado (repetir) -> 404 (S11/S14, idempotencia de borrado)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S14: 404 controlado (no 200 falso positivo)', () => pm.response.to.have.status(404));"
+      ]}}],
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/fichas/{{fichaId}}" }
+    },
+    {
+      "name": "22 - DELETE /fichas/:id inexistente (UUID nunca creado) -> 404 (S11/S14)",
+      "event": [{"listen":"test","script":{"type":"text/javascript","exec": [
+        "pm.test('S14: 404 controlado', () => pm.response.to.have.status(404));"
+      ]}}],
+      "request": { "method": "DELETE", "url": "{{baseUrl}}/fichas/ffffffff-ffff-ffff-ffff-ffffffffffff" }
+    }
+  ]
+}

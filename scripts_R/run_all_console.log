@@ -1,0 +1,209 @@
+
+==================== 01_importar_datos.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[01_importar_datos] Objetos importados: 21 / 21
+
+==================== 02_validar_estructura.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[02_validar_estructura] Reporte de validacion escrito en: /proj/software_quality/r_outputs/validation_report_R.csv
+                           archivo filas columnas columnas_con_NA
+1                    software_meta    NA       NA              NA
+2               quality_gate_rules    NA       NA              NA
+3            source_code_inventory    28        7               0
+4           static_quality_summary    11        9               2
+5                complexity_report    81       11               1
+6               duplication_report     4        8               0
+7           static_security_report     6       11              11
+8      dynamic_security_zap_report     7       10              10
+9                  coverage_report    15       15               2
+10   functional_correctness_matrix    24       11               0
+11          robustness_test_matrix    17        9               9
+12             traceability_matrix    20        7               0
+13     api_response_quality_review     9        9               2
+14     architecture_quality_review    11        5               0
+15            memory_safety_report     6       10              10
+16           c_cpp_boundary_review     7        9               1
+17        software_quality_summary    18        7               3
+18           software_quality_gate     1       10               0
+19            software_risk_matrix    11        8               0
+20        data_dictionary_software    25        7               2
+21 static_analysis_findings_detail    25        9               0
+   filas_duplicadas    estado
+1                NA NO_APLICA
+2                NA NO_APLICA
+3                 0        OK
+4                 0        OK
+5                 0        OK
+6                 0        OK
+7                 0        OK
+8                 0        OK
+9                 0        OK
+10                0        OK
+11                0        OK
+12                0        OK
+13                0        OK
+14                0        OK
+15                0        OK
+16                0        OK
+17                0        OK
+18                0        OK
+19                0        OK
+20                0        OK
+21                0        OK
+                                                 observacion
+1  Objeto JSON no tabular (software_meta/quality_gate_rules)
+2  Objeto JSON no tabular (software_meta/quality_gate_rules)
+3                                Sin problemas estructurales
+4                                Sin problemas estructurales
+5                                Sin problemas estructurales
+6                                Sin problemas estructurales
+7                                Sin problemas estructurales
+8                                Sin problemas estructurales
+9                                Sin problemas estructurales
+10                               Sin problemas estructurales
+11                               Sin problemas estructurales
+12                               Sin problemas estructurales
+13                               Sin problemas estructurales
+14                               Sin problemas estructurales
+15                               Sin problemas estructurales
+16                               Sin problemas estructurales
+17                               Sin problemas estructurales
+18                               Sin problemas estructurales
+19                               Sin problemas estructurales
+20                               Sin problemas estructurales
+21                               Sin problemas estructurales
+
+==================== 03_limpiar_y_normalizar.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[03_limpiar_y_normalizar] loc_src=1336 loc_compartido=268
+[03_limpiar_y_normalizar] Verificacion cruzada de KLOC escrita en: /proj/software_quality/r_outputs/kloc_normalizado_R.csv
+                   metrica valor_absoluto loc_base valor_normalizado_kloc
+1     code_smells_per_kloc            291     1336                 217.81
+2            bugs_per_kloc             19     1336                  14.22
+3    debt_minutes_per_kloc           1905     1336                1425.90
+4 duplicated_lines_percent             16     1604                   1.00
+
+==================== 04_calcular_metricas_S1_S14.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[04_calcular_metricas_S1_S14] Escrito: /proj/software_quality/r_outputs/metrics_S1_S14.csv
+   variable                         metrica   valor
+1        S1            code_smells_per_kloc  217.81
+2        S2           debt_minutes_per_kloc 1425.90
+3        S3                  complexity_avg    2.88
+4        S3                  complexity_max   17.00
+5        S5        duplicated_lines_percent    1.00
+6        S6                   bugs_per_kloc   14.22
+7        S7 vulnerabilidades_altas_criticas    0.00
+8        S8        alertas_zap_altas_medias    0.00
+9        S9            cobertura_lineas_pct   96.80
+10       S9             cobertura_ramas_pct   50.60
+11      S10             tasa_aprobacion_pct  100.00
+12      S11                    robustez_pct  100.00
+13      S12       trazabilidad_completa_pct   80.00
+14      S13             conformidad_api_pct   77.80
+
+==================== 05_consolidar_microservicios.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[05_consolidar_microservicios] Consolidado (1 microservicio, 1 commit): /proj/software_quality/r_outputs/software_quality_summary_R.csv
+
+==================== 06_generar_tablas.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[06_generar_tablas] Tabla escrita: /proj/software_quality/r_outputs/tables/tabla_S1_S14.md
+[06_generar_tablas] Tabla escrita: /proj/software_quality/r_outputs/tables/tabla_cobertura.md
+[06_generar_tablas] Tabla escrita: /proj/software_quality/r_outputs/tables/tabla_correctitud_funcional.md
+[06_generar_tablas] Tabla escrita: /proj/software_quality/r_outputs/tables/tabla_seguridad_estatica.md
+[06_generar_tablas] Tabla escrita: /proj/software_quality/r_outputs/tables/tabla_seguridad_dinamica.md
+[06_generar_tablas] Tabla escrita: /proj/software_quality/r_outputs/tables/tabla_arquitectura.md
+[06_generar_tablas] Tabla escrita: /proj/software_quality/r_outputs/tables/tabla_riesgos.md
+[06_generar_tablas] Todas las tablas generadas en: /proj/software_quality/r_outputs/tables
+
+==================== 07_generar_figuras.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig01_cobertura_lineas.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig02_correctitud_funcional.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig03_smells_bugs_por_kloc.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig04a_complejidad_ciclomatica.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig04b_duplicacion.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig05_sast_dast.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig06_trazabilidad_api_errores.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig07a_arquitectura.png
+[07_generar_figuras] Figura escrita: /proj/software_quality/r_outputs/figures/fig07b_frontera_c_cpp.png
+[07_generar_figuras] Total figuras generadas: 9
+
+==================== 08_exportar_resultados.R ====================
+[config.R] PROJECT_ROOT = /proj
+[config.R] SQ_DIR       = /proj/software_quality
+[08_exportar_resultados] 20 archivos exportados. Manifiesto: /proj/software_quality/r_outputs/MANIFEST_R.csv
+[08_exportar_resultados] Pipeline scripts_R completado exitosamente para family-record-service @ 09a7f54033f4f71ae8dc7a70707d8f8a93226893
+                                      archivo
+1          figures/fig01_cobertura_lineas.png
+2     figures/fig02_correctitud_funcional.png
+3      figures/fig03_smells_bugs_por_kloc.png
+4  figures/fig04a_complejidad_ciclomatica.png
+5              figures/fig04b_duplicacion.png
+6                 figures/fig05_sast_dast.png
+7  figures/fig06_trazabilidad_api_errores.png
+8             figures/fig07a_arquitectura.png
+9           figures/fig07b_frontera_c_cpp.png
+10                     kloc_normalizado_R.csv
+11                         metrics_S1_S14.csv
+12             software_quality_summary_R.csv
+13               tables/tabla_arquitectura.md
+14                  tables/tabla_cobertura.md
+15      tables/tabla_correctitud_funcional.md
+16                    tables/tabla_riesgos.md
+17                     tables/tabla_S1_S14.md
+18         tables/tabla_seguridad_dinamica.md
+19         tables/tabla_seguridad_estatica.md
+20                    validation_report_R.csv
+                                                           ruta_completa
+1          software_quality/r_outputs/figures/fig01_cobertura_lineas.png
+2     software_quality/r_outputs/figures/fig02_correctitud_funcional.png
+3      software_quality/r_outputs/figures/fig03_smells_bugs_por_kloc.png
+4  software_quality/r_outputs/figures/fig04a_complejidad_ciclomatica.png
+5              software_quality/r_outputs/figures/fig04b_duplicacion.png
+6                 software_quality/r_outputs/figures/fig05_sast_dast.png
+7  software_quality/r_outputs/figures/fig06_trazabilidad_api_errores.png
+8             software_quality/r_outputs/figures/fig07a_arquitectura.png
+9           software_quality/r_outputs/figures/fig07b_frontera_c_cpp.png
+10                     software_quality/r_outputs/kloc_normalizado_R.csv
+11                         software_quality/r_outputs/metrics_S1_S14.csv
+12             software_quality/r_outputs/software_quality_summary_R.csv
+13               software_quality/r_outputs/tables/tabla_arquitectura.md
+14                  software_quality/r_outputs/tables/tabla_cobertura.md
+15      software_quality/r_outputs/tables/tabla_correctitud_funcional.md
+16                    software_quality/r_outputs/tables/tabla_riesgos.md
+17                     software_quality/r_outputs/tables/tabla_S1_S14.md
+18         software_quality/r_outputs/tables/tabla_seguridad_dinamica.md
+19         software_quality/r_outputs/tables/tabla_seguridad_estatica.md
+20                    software_quality/r_outputs/validation_report_R.csv
+   tamano_bytes                generado_en
+1         67259 2026-07-24 03:20:02.017842
+2         24047 2026-07-24 03:20:02.017842
+3         28880 2026-07-24 03:20:02.017842
+4         35604 2026-07-24 03:20:02.017842
+5         28287 2026-07-24 03:20:02.017842
+6         31044 2026-07-24 03:20:02.017842
+7         42877 2026-07-24 03:20:02.017842
+8         21924 2026-07-24 03:20:02.017842
+9         33658 2026-07-24 03:20:02.017842
+10          210 2026-07-24 03:20:02.017842
+11          480 2026-07-24 03:20:02.017842
+12         1443 2026-07-24 03:20:02.017842
+13         1245 2026-07-24 03:20:02.017842
+14        21482 2026-07-24 03:20:02.017842
+15         1923 2026-07-24 03:20:02.017842
+16         2503 2026-07-24 03:20:02.017842
+17         1962 2026-07-24 03:20:02.017842
+18          589 2026-07-24 03:20:02.017842
+19          995 2026-07-24 03:20:02.017842
+20         1617 2026-07-24 03:20:02.017842
+
+[run_all.R] Pipeline completo ejecutado sin errores.
